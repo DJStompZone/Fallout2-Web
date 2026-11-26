@@ -14,6 +14,22 @@ function base64ToBuffer(base64) {
 }
 
 /**
+ * Determine whether the current page is served from a localhost address.
+ *
+ * @returns {boolean} True for localhost, 127.0.0.1, ::1, and *.localhost hostnames.
+ */
+function isLocalhost() {
+  const host = (window.location && window.location.hostname || '').toLowerCase();
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '::1' ||
+    host === '[::1]' ||
+    host.endsWith('.localhost')
+  );
+}
+
+/**
  * Verify a plaintext password against the embedded PBKDF2-SHA256 digest.
  *
  * @param {string} password - Candidate password entered by the user.
@@ -139,8 +155,13 @@ class PasswordGateModal {
       return;
     }
 
+    if (!isLocalhost() && window.location && window.location.protocol !== 'https:') {
+      this.errorEl.textContent = 'HTTPS REQUIRED FOR VERIFICATION.';
+      return;
+    }
+
     if (!window.crypto || !window.crypto.subtle) {
-      this.errorEl.textContent = 'SECURE CONTEXT (HTTPS) REQUIRED FOR VERIFICATION.';
+      this.errorEl.textContent = 'WEB CRYPTO API UNAVAILABLE IN THIS BROWSER.';
       return;
     }
 
