@@ -13,5 +13,6 @@ desktop.ini
 # Logs
 *.log
 
-# Game assets (copyrighted — users must supply their own)
 *.dat
+
+scripts/

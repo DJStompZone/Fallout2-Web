@@ -1,42 +1,55 @@
-const CACHE_NAME = 'fallout2-web-cache-v3';
+/** @type {string} */
+const CACHE_NAME = 'fallout2-web-cache-v4';
+
+/** @type {string[]} */
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './style.css',
+  './main.js',
+  './touch-controls.js',
   './manifest.json',
   './fallout2-ce.js',
   './fallout2-ce.wasm'
 ];
 
-// Install event - cache core assets
+/**
+ * Determine whether a request URL points to large DAT assets managed by IndexedDB.
+ *
+ * @param {string} url - Request URL string.
+ * @returns {boolean} True when the URL should bypass the Service Worker Cache API.
+ */
+function isDatAssetUrl(url) {
+  const lower = url.toLowerCase();
+  return lower.includes('/dat/') || lower.endsWith('.dat') || /\.part\d+$/.test(lower);
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(ASSETS_TO_CACHE);
-      })
+      .then((cache) => cache.addAll(ASSETS_TO_CACHE))
       .then(() => self.skipWaiting())
   );
 });
 
-// Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
+    caches.keys()
+      .then((cacheNames) => Promise.all(
         cacheNames.map((cache) => {
           if (cache !== CACHE_NAME) {
             return caches.delete(cache);
           }
+          return undefined;
         })
-      );
-    }).then(() => self.clients.claim())
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch event - serve from cache, fallback to network
 self.addEventListener('fetch', (event) => {
-  // We only want to intercept basic GET requests
   if (event.request.method !== 'GET') return;
+  if (isDatAssetUrl(event.request.url)) return;
 
   event.respondWith(
     caches.match(event.request)
@@ -45,15 +58,13 @@ self.addEventListener('fetch', (event) => {
           return cachedResponse;
         }
         return fetch(event.request).then((networkResponse) => {
-          // Don't cache if not a valid response
           if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
             return networkResponse;
           }
           const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME)
-            .then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
           return networkResponse;
         });
       })

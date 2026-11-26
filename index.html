@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="Play Fallout 2 in your browser. Drag and drop your game files to start.">
   <meta name="theme-color" content="#050d05">
   <link rel="manifest" href="manifest.json">
@@ -41,7 +44,9 @@
 
   <div id="fs-banner" onclick="goFullscreen()">⛶ Click here or press F11 to return to fullscreen</div>
   <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="1"></canvas>
+  <div id="mobile-controls" aria-label="Touch Controls"></div>
 
-  <script type='text/javascript' src="main.js"></script>
+  <script type="text/javascript" src="touch-controls.js"></script>
+  <script type="text/javascript" src="main.js"></script>
 </body>
 </html>

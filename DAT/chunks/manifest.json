@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "chunkSize": 20971520,
+  "files": {
+    "master.dat": {
+      "size": 333176843,
+      "chunks": [
+        "master.dat.part000",
+        "master.dat.part001",
+        "master.dat.part002",
+        "master.dat.part003",
+        "master.dat.part004",
+        "master.dat.part005",
+        "master.dat.part006",
+        "master.dat.part007",
+        "master.dat.part008",
+        "master.dat.part009",
+        "master.dat.part010",
+        "master.dat.part011",
+        "master.dat.part012",
+        "master.dat.part013",
+        "master.dat.part014",
+        "master.dat.part015"
+      ]
+    },
+    "critter.dat": {
+      "size": 166273976,
+      "chunks": [
+        "critter.dat.part000",
+        "critter.dat.part001",
+        "critter.dat.part002",
+        "critter.dat.part003",
+        "critter.dat.part004",
+        "critter.dat.part005",
+        "critter.dat.part006",
+        "critter.dat.part007"
+      ]
+    }
+  }
+}
