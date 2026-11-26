@@ -342,6 +342,79 @@
       pointer-events: none;
     }
 
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(2, 7, 2, 0.88);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      touch-action: auto;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-dialog {
+      max-width: 440px;
+      width: 100%;
+    }
+    .modal-dialog h2 {
+      font-size: 18px;
+      text-align: center;
+      text-shadow: 0 0 10px #33ff33;
+      letter-spacing: 1.5px;
+      border-bottom: 2px solid #33ff33;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-subtitle {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      text-align: center;
+      color: #a3ffa3;
+    }
+    .terminal-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(5, 13, 5, 0.95);
+      color: #33ff33;
+      border: 2px solid #33ff33;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 16px;
+      letter-spacing: 2px;
+      outline: none;
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: manipulation;
+    }
+    .terminal-input:focus {
+      box-shadow: 0 0 12px rgba(51, 255, 51, 0.45);
+    }
+    .auth-error {
+      min-height: 20px;
+      margin: 10px 0 14px;
+      font-size: 12px;
+      color: #ff4444;
+      text-align: center;
+      text-shadow: 0 0 6px rgba(255, 68, 68, 0.4);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .modal-btn {
+      display: block;
+      margin-top: 0;
+      padding: 12px;
+      font-size: 14px;
+      touch-action: manipulation;
+    }
+
     @media (max-width: 600px) {
       .terminal-container {
         padding: 18px;

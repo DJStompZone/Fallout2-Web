@@ -601,10 +601,17 @@ document.addEventListener('visibilitychange', function() {
 });
 
 /**
- * Boot the Fallout 2 WebAssembly engine, mount filesystems, and activate mobile controls when applicable.
+ * Verify access passcode, boot the Fallout 2 WebAssembly engine, mount filesystems, and activate mobile controls when applicable.
+ *
+ * @returns {Promise<void>}
  */
-function launchGame() {
+async function launchGame() {
   if (!masterArrayBuffer || !critterArrayBuffer) return;
+
+  if (typeof window.requestGameAccess === 'function') {
+    const granted = await window.requestGameAccess();
+    if (!granted) return;
+  }
 
   launchBtn.disabled = true;
   launchBtn.innerText = 'LAUNCHING...';

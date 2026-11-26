@@ -37,6 +37,30 @@
     </div>
   </div>
 
+  <div id="auth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" aria-hidden="true">
+    <div class="terminal-container modal-dialog">
+      <h2 id="auth-modal-title">☢ VAULT-TEC ACCESS CONTROL ☢</h2>
+      <p class="modal-subtitle">Enter authorization passcode to initialize game runtime.</p>
+      <form id="auth-form" autocomplete="off">
+        <input
+          type="password"
+          id="auth-password"
+          class="terminal-input"
+          placeholder="ENTER PASSCODE"
+          autocomplete="current-password"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+        >
+        <div id="auth-error" class="auth-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="submit" id="auth-submit-btn" class="btn modal-btn">Authorize</button>
+          <button type="button" id="auth-cancel-btn" class="btn-reset modal-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="loading-overlay">
     <div class="spinner"></div>
     <div id="loading-text">Extracting databanks to WASM memory...</div>
@@ -46,6 +70,7 @@
   <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="1"></canvas>
   <div id="mobile-controls" aria-label="Touch Controls"></div>
 
+  <script type="text/javascript" src="auth-gate.js"></script>
   <script type="text/javascript" src="touch-controls.js"></script>
   <script type="text/javascript" src="main.js"></script>
 </body>

@@ -22,6 +22,7 @@ To play the game, you need to supply your own original Fallout 2 game assets. Th
 
 ## ⚡ Key Features
 
+* **Access Passcode Gate:** Prompts for a PBKDF2-SHA256 verified passcode in a mobile-friendly Vault-Tec terminal modal before initializing the game runtime.
 * **iPhone & Android Touch Support:** Trackpad-style relative touch steering (1-finger drag to move cursor, 1-finger tap to left-click, 1-finger long-press to hold left-click for Fallout 2's context menu, 2-finger tap to right-click) paired with a collapsible minimalist on-screen control bar, expandable keybind drawer, and native soft keyboard input (`ABC`).
 * **Chunked `.DAT` Bundling (Cloudflare Pages Ready):** Includes `scripts/split_dat.py` to split `MASTER.DAT` and `CRITTER.DAT` into 20 MiB chunks (under Cloudflare Pages' 25 MiB per-file limit) that auto-download and cache into IndexedDB on first load, with automatic fallback to manual file upload when unbundled.
 * **PWA & 100% Offline Support:** The web app installs a service worker and acts as a Progressive Web App (PWA). You can install it on your device and play completely offline without an internet connection!

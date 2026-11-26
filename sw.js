@@ -1,11 +1,12 @@
 /** @type {string} */
-const CACHE_NAME = 'fallout2-web-cache-v4';
+const CACHE_NAME = 'fallout2-web-cache-v5';
 
 /** @type {string[]} */
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './style.css',
+  './auth-gate.js',
   './main.js',
   './touch-controls.js',
   './manifest.json',
