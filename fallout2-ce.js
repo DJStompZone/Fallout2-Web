@@ -1,19 +1,66 @@
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var Module = typeof Module != "undefined" ? Module : {};
+/**
+ * Description placeholder
+ *
+ * @type {boolean}
+ */
 var ENVIRONMENT_IS_WEB = !!globalThis.window;
+/**
+ * Description placeholder
+ *
+ * @type {boolean}
+ */
 var ENVIRONMENT_IS_WORKER = !!globalThis.WorkerGlobalScope;
+/**
+ * Description placeholder
+ *
+ * @type {boolean}
+ */
 var ENVIRONMENT_IS_NODE =
   globalThis.process?.versions?.node && globalThis.process?.type != "renderer";
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var programArgs = [];
+/**
+ * Description placeholder
+ *
+ * @type {string}
+ */
 var thisProgram = "./this.program";
+/**
+ * Description placeholder
+ *
+ * @param {*} _status
+ * @param {*} toThrow
+ * @returns {never}
+ */
 var quit_ = (_status, toThrow) => {
   throw toThrow;
 };
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var _scriptName = globalThis.document?.currentScript?.src;
 if (typeof __filename != "undefined") {
   _scriptName = __filename;
 } else if (ENVIRONMENT_IS_WORKER) {
   _scriptName = self.location.href;
 }
+/**
+ * Description placeholder
+ *
+ * @type {string}
+ */
 var scriptDirectory = "";
 
 function locateFile(path) {
@@ -22,6 +69,11 @@ function locateFile(path) {
   }
   return scriptDirectory + path;
 }
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var readAsync, readBinary;
 if (ENVIRONMENT_IS_NODE) {
   var fs = require("node:fs");
@@ -87,14 +139,63 @@ if (ENVIRONMENT_IS_NODE) {
   }
 } else {
 }
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var out = console.log.bind(console);
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var err = console.error.bind(console);
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var wasmBinary;
+/**
+ * Description placeholder
+ *
+ * @type {boolean}
+ */
 var ABORT = false;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var EXITSTATUS;
+/**
+ * Description placeholder
+ *
+ * @param {*} filename
+ * @returns {*}
+ */
 var isFileURI = (filename) => filename.startsWith("file://");
+/**
+ * Description placeholder
+ *
+ * @class EmscriptenEH
+ * @typedef {EmscriptenEH}
+ */
 class EmscriptenEH {}
+/**
+ * Description placeholder
+ *
+ * @class EmscriptenSjLj
+ * @typedef {EmscriptenSjLj}
+ * @extends {EmscriptenEH}
+ */
 class EmscriptenSjLj extends EmscriptenEH {}
+/**
+ * Description placeholder
+ *
+ * @type {boolean}
+ */
 var runtimeInitialized = false;
 
 function updateMemoryViews() {
@@ -152,8 +253,18 @@ function abort(what) {
   var e = new WebAssembly.RuntimeError(what);
   throw e;
 }
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var wasmBinaryFile;
 
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 function findWasmBinary() {
   return locateFile("fallout2-ce.wasm");
 }
@@ -186,6 +297,15 @@ async function instantiateArrayBuffer(binaryFile, imports) {
     abort(reason);
   }
 }
+/**
+ * Description placeholder
+ *
+ * @async
+ * @param {*} binary
+ * @param {*} binaryFile
+ * @param {*} imports
+ * @returns {unknown}
+ */
 async function instantiateAsync(binary, binaryFile, imports) {
   if (!binary && !isFileURI(binaryFile) && !ENVIRONMENT_IS_NODE) {
     try {
@@ -203,12 +323,23 @@ async function instantiateAsync(binary, binaryFile, imports) {
   return instantiateArrayBuffer(binaryFile, imports);
 }
 
+/**
+ * Description placeholder
+ *
+ * @returns {{ a: { _a: (fp: any, sig: any) => any; n: (ptr: any, type: any, destructor: any) => void; nb: (path: any) => number; pb: (dirfd: any, path: any, amode: any, _flags: any) => number; N: (fd: any, cmd: any, varargs: any) => any; ... 253 more ...; Ta: (buffer: any, size: any) => number; }; }}
+ */
 function getWasmImports() {
   var imports = { a: wasmImports };
   return imports;
 }
+/**
+ * Description placeholder
+ *
+ * @async
+ * @returns {unknown}
+ */
 async function createWasm() {
-  function receiveInstance(instance, module) {
+  function receiveInstance(instance, _module) {
     wasmExports = instance.exports;
     wasmExports = Asyncify.instrumentWasmExports(wasmExports);
     assignWasmExports(wasmExports);
@@ -220,7 +351,7 @@ async function createWasm() {
   }
   var info = getWasmImports();
   if (Module["instantiateWasm"]) {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve, _reject) => {
       Module["instantiateWasm"](info, (inst, mod) => {
         resolve(receiveInstance(inst, mod));
       });
@@ -231,32 +362,131 @@ async function createWasm() {
   var exports = receiveInstantiationResult(result);
   return exports;
 }
+/**
+ * Description placeholder
+ *
+ * @class ExitStatus
+ * @typedef {ExitStatus}
+ */
 class ExitStatus {
+  /**
+   * Description placeholder
+   *
+   * @type {string}
+   */
   name = "ExitStatus";
+  /**
+   * Creates an instance of ExitStatus.
+   *
+   * @constructor
+   * @param {*} status
+   */
   constructor(status) {
     this.message = `Program terminated with exit(${status})`;
     this.status = status;
   }
 }
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAP16;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAP32;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAP64;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAP8;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAPF32;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAPF64;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAPU16;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAPU32;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAPU64;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var HEAPU8;
+/**
+ * Description placeholder
+ *
+ * @param {*} callbacks
+ */
 var callRuntimeCallbacks = (callbacks) => {
   while (callbacks.length > 0) {
     callbacks.shift()(Module);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var onPostRuns = [];
+/**
+ * Description placeholder
+ *
+ * @param {*} cb
+ * @returns {*}
+ */
 var addOnPostRun = (cb) => onPostRuns.push(cb);
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var onPreRuns = [];
+/**
+ * Description placeholder
+ *
+ * @param {*} cb
+ * @returns {*}
+ */
 var addOnPreRun = (cb) => onPreRuns.push(cb);
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ */
 var autoResumeAudioContext = (ctx) => {
   for (var event of ["keydown", "mousedown", "touchstart"]) {
     for (var element of [document, document.getElementById("canvas")]) {
@@ -270,21 +500,55 @@ var autoResumeAudioContext = (ctx) => {
     }
   }
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var dynCalls = {};
+/**
+ * Description placeholder
+ *
+ * @param {*} sig
+ * @param {*} ptr
+ * @param {*} args
+ * @returns {*}
+ */
 var dynCallLegacy = (sig, ptr, args) => {
   sig = sig.replace(/p/g, "i");
   var f = dynCalls[sig];
   return f(ptr, ...args);
 };
-var dynCall = (sig, ptr, args = [], promising = false) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} sig
+ * @param {*} ptr
+ * @param {{}} [args=[]]
+ * @param {boolean} [_promising=false]
+ * @returns {*}
+ */
+var dynCall = (sig, ptr, args = [], _promising = false) => {
   var rtn = dynCallLegacy(sig, ptr, args);
   function convert(rtn) {
     return rtn;
   }
   return convert(rtn);
 };
+/**
+ * Description placeholder
+ *
+ * @type {boolean}
+ */
 var noExitRuntime = true;
 
+/**
+ * Description placeholder
+ *
+ * @param {*} ptr
+ * @param {*} value
+ * @param {string} [type="i8"]
+ */
 function setValue(ptr, value, type = "i8") {
   if (type.endsWith("*")) type = "*";
   switch (type) {
@@ -316,7 +580,18 @@ function setValue(ptr, value, type = "i8") {
       abort(`invalid type for setValue: ${type}`);
   }
 }
+/**
+ * Description placeholder
+ *
+ * @param {*} val
+ * @returns {*}
+ */
 var stackRestore = (val) => __emscripten_stack_restore(val);
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var stackSave = () => _emscripten_stack_get_current();
 var ___call_sighandler = (fp, sig) => ((a1) => dynCall_vi(fp, a1))(sig);
 class ExceptionInfo {
@@ -327,48 +602,111 @@ class ExceptionInfo {
   set_type(type) {
     HEAPU32[(this.ptr + 4) >> 2] = type;
   }
+  /**
+   * Description placeholder
+   *
+   * @returns {*}
+   */
   get_type() {
     return HEAPU32[(this.ptr + 4) >> 2];
   }
   set_destructor(destructor) {
     HEAPU32[(this.ptr + 8) >> 2] = destructor;
   }
+  /**
+   * Description placeholder
+   *
+   * @returns {*}
+   */
   get_destructor() {
     return HEAPU32[(this.ptr + 8) >> 2];
   }
+  /**
+   * Description placeholder
+   *
+   * @param {*} caught
+   */
   set_caught(caught) {
     caught = caught ? 1 : 0;
     HEAP8[this.ptr + 12] = caught;
   }
+  /**
+   * Description placeholder
+   *
+   * @returns {boolean}
+   */
   get_caught() {
     return HEAP8[this.ptr + 12] != 0;
   }
+  /**
+   * Description placeholder
+   *
+   * @param {*} rethrown
+   */
   set_rethrown(rethrown) {
     rethrown = rethrown ? 1 : 0;
     HEAP8[this.ptr + 13] = rethrown;
   }
+  /**
+   * Description placeholder
+   *
+   * @returns {boolean}
+   */
   get_rethrown() {
     return HEAP8[this.ptr + 13] != 0;
   }
+  /**
+   * Description placeholder
+   *
+   * @param {*} type
+   * @param {*} destructor
+   */
   init(type, destructor) {
     this.set_adjusted_ptr(0);
     this.set_type(type);
     this.set_destructor(destructor);
   }
+  /**
+   * Description placeholder
+   *
+   * @param {*} adjustedPtr
+   */
   set_adjusted_ptr(adjustedPtr) {
     HEAPU32[(this.ptr + 16) >> 2] = adjustedPtr;
   }
+  /**
+   * Description placeholder
+   *
+   * @returns {*}
+   */
   get_adjusted_ptr() {
     return HEAPU32[(this.ptr + 16) >> 2];
   }
 }
+/**
+ * Description placeholder
+ *
+ * @type {number}
+ */
 var uncaughtExceptionCount = 0;
+/**
+ * Description placeholder
+ *
+ * @param {*} ptr
+ * @param {*} type
+ * @param {*} destructor
+ */
 var ___cxa_throw = (ptr, type, destructor) => {
   var info = new ExceptionInfo(ptr);
   info.init(type, destructor);
   uncaughtExceptionCount++;
   abort();
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ isAbs: (path: any) => boolean; splitPath: (filename: any) => any; normalizeArray: (parts: any, allowAboveRoot: any) => any; normalize: (path: any) => string; dirname: (path: any) => any; basename: (path: any) => any; join: (...paths: {}) => string; join2: (l: any, r: any) => string; }}
+ */
 var PATH = {
   isAbs: (path) => path.charAt(0) === "/",
   splitPath: (filename) => {
@@ -428,6 +766,11 @@ var PATH = {
   join: (...paths) => PATH.normalize(paths.join("/")),
   join2: (l, r) => PATH.normalize(l + "/" + r),
 };
+/**
+ * Description placeholder
+ *
+ * @returns {(view: any) => number}
+ */
 var initRandomFill = () => {
   if (ENVIRONMENT_IS_NODE) {
     var nodeCrypto = require("node:crypto");
@@ -435,7 +778,18 @@ var initRandomFill = () => {
   }
   return (view) => (crypto.getRandomValues(view), 0);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} view
+ * @returns {number}
+ */
 var randomFill = (view) => (randomFill = initRandomFill())(view);
+/**
+ * Description placeholder
+ *
+ * @type {{ resolve: (...args: {}) => string; relative: (from: any, to: any) => any; }}
+ */
 var PATH_FS = {
   resolve: (...args) => {
     var resolvedPath = "",
@@ -489,13 +843,36 @@ var PATH_FS = {
     return outputParts.join("/");
   },
 };
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var UTF8Decoder = globalThis.TextDecoder && new TextDecoder();
+/**
+ * Description placeholder
+ *
+ * @param {*} heapOrArray
+ * @param {*} idx
+ * @param {*} maxBytesToRead
+ * @param {*} ignoreNul
+ * @returns {*}
+ */
 var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
   var maxIdx = idx + maxBytesToRead;
   if (ignoreNul) return maxIdx;
   while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
   return idx;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} heapOrArray
+ * @param {number} [idx=0]
+ * @param {*} maxBytesToRead
+ * @param {*} ignoreNul
+ * @returns {*}
+ */
 var UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
   var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
   if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
@@ -529,7 +906,18 @@ var UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
   }
   return str;
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var FS_stdin_getChar_buffer = [];
+/**
+ * Description placeholder
+ *
+ * @param {*} str
+ * @returns {number}
+ */
 var lengthBytesUTF8 = (str) => {
   var len = 0;
   for (var i = 0; i < str.length; ++i) {
@@ -547,6 +935,15 @@ var lengthBytesUTF8 = (str) => {
   }
   return len;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} str
+ * @param {*} heap
+ * @param {*} outIdx
+ * @param {*} maxBytesToWrite
+ * @returns {number}
+ */
 var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
   if (!(maxBytesToWrite > 0)) return 0;
   var startIdx = outIdx;
@@ -577,6 +974,14 @@ var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
   heap[outIdx] = 0;
   return outIdx - startIdx;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} stringy
+ * @param {*} dontAddNull
+ * @param {*} length
+ * @returns {*}
+ */
 var intArrayFromString = (stringy, dontAddNull, length) => {
   var len = length > 0 ? length : lengthBytesUTF8(stringy) + 1;
   var u8array = new Array(len);
@@ -584,6 +989,11 @@ var intArrayFromString = (stringy, dontAddNull, length) => {
   if (dontAddNull) u8array.length = numBytesWritten;
   return u8array;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var FS_stdin_getChar = () => {
   if (!FS_stdin_getChar_buffer.length) {
     var result = null;
@@ -615,6 +1025,11 @@ var FS_stdin_getChar = () => {
   }
   return FS_stdin_getChar_buffer.shift();
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ ttys: {}; init(): void; shutdown(): void; register(dev: any, ops: any): void; stream_ops: { open(stream: any): void; close(stream: any): void; fsync(stream: any): void; read(stream: any, buffer: any, offset: any, length: any, _pos: any): number; write(stream: any, buffer: any, offset: any, length: any, _pos: any):...}
+ */
 var TTY = {
   ttys: [],
   init() {},
@@ -638,7 +1053,7 @@ var TTY = {
     fsync(stream) {
       stream.tty.ops.fsync(stream.tty);
     },
-    read(stream, buffer, offset, length, pos) {
+    read(stream, buffer, offset, length, _pos) {
       if (!stream.tty || !stream.tty.ops.get_char) {
         throw new FS.ErrnoError(60);
       }
@@ -662,7 +1077,7 @@ var TTY = {
       }
       return bytesRead;
     },
-    write(stream, buffer, offset, length, pos) {
+    write(stream, buffer, offset, length, _pos) {
       if (!stream.tty || !stream.tty.ops.put_char) {
         throw new FS.ErrnoError(60);
       }
@@ -680,7 +1095,7 @@ var TTY = {
     },
   },
   default_tty_ops: {
-    get_char(tty) {
+    get_char(_tty) {
       return FS_stdin_getChar();
     },
     put_char(tty, val) {
@@ -697,7 +1112,7 @@ var TTY = {
         tty.output = [];
       }
     },
-    ioctl_tcgets(tty) {
+    ioctl_tcgets(_tty) {
       return {
         c_iflag: 25856,
         c_oflag: 5,
@@ -709,10 +1124,10 @@ var TTY = {
         ],
       };
     },
-    ioctl_tcsets(tty, optional_actions, data) {
+    ioctl_tcsets(_tty, _optional_actions, _data) {
       return 0;
     },
-    ioctl_tiocgwinsz(tty) {
+    ioctl_tiocgwinsz(_tty) {
       return [24, 80];
     },
   },
@@ -733,12 +1148,22 @@ var TTY = {
     },
   },
 };
-var mmapAlloc = (size) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} _size
+ */
+var mmapAlloc = (_size) => {
   abort();
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ ops_table: any; mount(_mount: any): FSNode; createNode(parent: any, name: any, mode: any, dev: any): FSNode; getFileDataAsTypedArray(node: any): any; expandFileStorage(node: any, newCapacity: any): void; resizeFileStorage(node: any, newSize: any): void; node_ops: { ...; }; stream_ops: { ...; }; }}
+ */
 var MEMFS = {
   ops_table: null,
-  mount(mount) {
+  mount(_mount) {
     return MEMFS.createNode(null, "/", 16895, 0);
   },
   createNode(parent, name, mode, dev) {
@@ -874,7 +1299,7 @@ var MEMFS = {
         MEMFS.resizeFileStorage(node, attr.size);
       }
     },
-    lookup(parent, name) {
+    lookup(_parent, _name) {
       if (!MEMFS.doesNotExistError) {
         MEMFS.doesNotExistError = new FS.ErrnoError(44);
         MEMFS.doesNotExistError.stack = "<generic error, no stack>";
@@ -891,7 +1316,7 @@ var MEMFS = {
       } catch (e) {}
       if (new_node) {
         if (FS.isDir(old_node.mode)) {
-          for (var i in new_node.contents) {
+          for (var _i in new_node.contents) {
             throw new FS.ErrnoError(55);
           }
         }
@@ -912,7 +1337,7 @@ var MEMFS = {
     },
     rmdir(parent, name) {
       var node = FS.lookupNode(parent, name);
-      for (var i in node.contents) {
+      for (var _i in node.contents) {
         throw new FS.ErrnoError(55);
       }
       delete parent.contents[name];
@@ -975,7 +1400,7 @@ var MEMFS = {
       }
       return position;
     },
-    mmap(stream, length, position, prot, flags) {
+    mmap(stream, length, position, _prot, flags) {
       if (!FS.isFile(stream.node.mode)) {
         throw new FS.ErrnoError(43);
       }
@@ -1008,12 +1433,18 @@ var MEMFS = {
       }
       return { ptr, allocated };
     },
-    msync(stream, buffer, offset, length, mmapFlags) {
+    msync(stream, buffer, offset, length, _mmapFlags) {
       MEMFS.stream_ops.write(stream, buffer, 0, length, offset, false);
       return 0;
     },
   },
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} str
+ * @returns {*}
+ */
 var FS_modeStringToFlags = (str) => {
   if (typeof str != "string") return str;
   var flagModes = {
@@ -1030,6 +1461,12 @@ var FS_modeStringToFlags = (str) => {
   }
   return flags;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} data
+ * @returns {*}
+ */
 var FS_fileDataToTypedArray = (data) => {
   if (typeof data == "string") {
     data = intArrayFromString(data, true);
@@ -1039,21 +1476,61 @@ var FS_fileDataToTypedArray = (data) => {
   }
   return data;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} canRead
+ * @param {*} canWrite
+ * @returns {number}
+ */
 var FS_getMode = (canRead, canWrite) => {
   var mode = 0;
   if (canRead) mode |= 292 | 73;
   if (canWrite) mode |= 146;
   return mode;
 };
+/**
+ * Description placeholder
+ *
+ * @async
+ * @param {*} url
+ * @returns {unknown}
+ */
 var asyncLoad = async (url) => {
   var arrayBuffer = await readAsync(url);
   return new Uint8Array(arrayBuffer);
 };
+/**
+ * Description placeholder
+ *
+ * @param {...{}} args
+ */
 var FS_createDataFile = (...args) => FS.createDataFile(...args);
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ * @returns {*}
+ */
 var getUniqueRunDependency = (id) => id;
+/**
+ * Description placeholder
+ *
+ * @type {number}
+ */
 var runDependencies = 0;
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var dependenciesFulfilled = null;
-var removeRunDependency = (id) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} _id
+ */
+var removeRunDependency = (_id) => {
   runDependencies--;
   Module["monitorRunDependencies"]?.(runDependencies);
   if (runDependencies == 0) {
@@ -1064,11 +1541,29 @@ var removeRunDependency = (id) => {
     }
   }
 };
-var addRunDependency = (id) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} _id
+ */
+var addRunDependency = (_id) => {
   runDependencies++;
   Module["monitorRunDependencies"]?.(runDependencies);
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var preloadPlugins = [];
+/**
+ * Description placeholder
+ *
+ * @async
+ * @param {*} byteArray
+ * @param {*} fullname
+ * @returns {unknown}
+ */
 var FS_handledByPreloadPlugin = async (byteArray, fullname) => {
   if (typeof Browser != "undefined") Browser.init();
   for (var plugin of preloadPlugins) {
@@ -1078,6 +1573,20 @@ var FS_handledByPreloadPlugin = async (byteArray, fullname) => {
   }
   return byteArray;
 };
+/**
+ * Description placeholder
+ *
+ * @async
+ * @param {*} parent
+ * @param {*} name
+ * @param {*} url
+ * @param {*} canRead
+ * @param {*} canWrite
+ * @param {*} dontCreateFile
+ * @param {*} canOwn
+ * @param {*} preFinish
+ * @returns {*}
+ */
 var FS_preloadFile = async (
   parent,
   name,
@@ -1105,6 +1614,20 @@ var FS_preloadFile = async (
     removeRunDependency(dep);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} parent
+ * @param {*} name
+ * @param {*} url
+ * @param {*} canRead
+ * @param {*} canWrite
+ * @param {*} onload
+ * @param {*} onerror
+ * @param {*} dontCreateFile
+ * @param {*} canOwn
+ * @param {*} preFinish
+ */
 var FS_createPreloadedFile = (
   parent,
   name,
@@ -1130,6 +1653,11 @@ var FS_createPreloadedFile = (
     .then(onload)
     .catch(onerror);
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ root: any; mounts: {}; devices: {}; streams: {}; nextInode: number; nameTable: any; currentPath: string; initialized: boolean; ignorePermissions: boolean; filesystems: any; syncFSRequests: number; ... 102 more ...; createLazyFile(parent: any, name: any, url: any, canRead: any, canWrite: any): any; }}
+ */
 var FS = {
   root: null,
   mounts: [],
@@ -1872,7 +2400,7 @@ var FS = {
   doChown(stream, node, dontFollow) {
     FS.doSetAttr(stream, node, { timestamp: Date.now(), dontFollow });
   },
-  chown(path, uid, gid, dontFollow) {
+  chown(path, _uid, _gid, dontFollow) {
     var node;
     if (typeof path == "string") {
       var lookup = FS.lookupPath(path, { follow: !dontFollow });
@@ -1885,7 +2413,7 @@ var FS = {
   lchown(path, uid, gid) {
     FS.chown(path, uid, gid, true);
   },
-  fchown(fd, uid, gid) {
+  fchown(fd, _uid, _gid) {
     var stream = FS.getStreamChecked(fd);
     FS.doChown(stream, stream.node, false);
   },
@@ -2181,7 +2709,7 @@ var FS = {
     FS.mkdir("/dev");
     FS.registerDevice(FS.makedev(1, 3), {
       read: () => 0,
-      write: (stream, buffer, offset, length, pos) => length,
+      write: (_stream, _buffer, _offset, length, _pos) => length,
       llseek: () => 0,
     });
     FS.mkdev("/dev/null", FS.makedev(1, 3));
@@ -2213,7 +2741,7 @@ var FS = {
           var node = FS.createNode(proc_self, "fd", 16895, 73);
           node.stream_ops = { llseek: MEMFS.stream_ops.llseek };
           node.node_ops = {
-            lookup(parent, name) {
+            lookup(_parent, name) {
               var fd = +name;
               var stream = FS.getStreamChecked(fd);
               var ret = {
@@ -2321,7 +2849,7 @@ var FS = {
     }
     return ret;
   },
-  createPath(parent, path, canRead, canWrite) {
+  createPath(parent, path, _canRead, _canWrite) {
     parent = typeof parent == "string" ? parent : FS.getPath(parent);
     var parts = path.split("/").reverse();
     while (parts.length) {
@@ -2337,7 +2865,7 @@ var FS = {
     }
     return current;
   },
-  createFile(parent, name, properties, canRead, canWrite) {
+  createFile(parent, name, _properties, canRead, canWrite) {
     var path = PATH.join2(
       typeof parent == "string" ? parent : FS.getPath(parent),
       name,
@@ -2374,12 +2902,12 @@ var FS = {
       open(stream) {
         stream.seekable = false;
       },
-      close(stream) {
+      close(_stream) {
         if (output?.buffer?.length) {
           output(10);
         }
       },
-      read(stream, buffer, offset, length, pos) {
+      read(stream, buffer, offset, length, _pos) {
         var bytesRead = 0;
         for (var i = 0; i < length; i++) {
           var result;
@@ -2400,7 +2928,7 @@ var FS = {
         }
         return bytesRead;
       },
-      write(stream, buffer, offset, length, pos) {
+      write(stream, buffer, offset, length, _pos) {
         for (var i = 0; i < length; i++) {
           try {
             output(buffer[offset + i]);
@@ -2569,7 +3097,7 @@ var FS = {
       FS.forceLoadFile(node);
       return writeChunks(stream, buffer, offset, length, position);
     };
-    stream_ops.mmap = (stream, length, position, prot, flags) => {
+    stream_ops.mmap = (stream, length, position, _prot, _flags) => {
       FS.forceLoadFile(node);
       var ptr = mmapAlloc(length);
       if (!ptr) {
@@ -2582,8 +3110,21 @@ var FS = {
     return node;
   },
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} ptr
+ * @param {*} maxBytesToRead
+ * @param {*} ignoreNul
+ * @returns {*}
+ */
 var UTF8ToString = (ptr, maxBytesToRead, ignoreNul) =>
   ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "";
+/**
+ * Description placeholder
+ *
+ * @type {{ currentUmask: number; calculateAt(dirfd: any, path: any, allowEmpty: any): any; writeStat(buf: any, stat: any): number; writeStatFs(buf: any, stats: any): void; doMsync(addr: any, stream: any, len: any, flags: any, offset: any): number; getStreamFromFD(fd: any): any; varargs: any; getStr(ptr: any): any; }}
+ */
 var SYSCALLS = {
   currentUmask: 18,
   calculateAt(dirfd, path, allowEmpty) {
@@ -2671,7 +3212,7 @@ function ___syscall_chdir(path) {
   }
 }
 
-function ___syscall_faccessat(dirfd, path, amode, flags) {
+function ___syscall_faccessat(dirfd, path, amode, _flags) {
   try {
     path = SYSCALLS.getStr(path);
     path = SYSCALLS.calculateAt(dirfd, path);
@@ -2701,6 +3242,11 @@ var syscallGetVarargI = () => {
   SYSCALLS.varargs += 4;
   return ret;
 };
+/**
+ * Description placeholder
+ *
+ * @type {() => any}
+ */
 var syscallGetVarargP = syscallGetVarargI;
 
 function ___syscall_fcntl64(fd, cmd, varargs) {
@@ -2747,9 +3293,24 @@ function ___syscall_fcntl64(fd, cmd, varargs) {
     return -e.errno;
   }
 }
+/**
+ * Description placeholder
+ *
+ * @param {*} str
+ * @param {*} outPtr
+ * @param {*} maxBytesToWrite
+ * @returns {number}
+ */
 var stringToUTF8 = (str, outPtr, maxBytesToWrite) =>
   stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite);
 
+/**
+ * Description placeholder
+ *
+ * @param {*} buf
+ * @param {*} size
+ * @returns {number}
+ */
 function ___syscall_getcwd(buf, size) {
   try {
     if (size === 0) return -28;
@@ -2764,6 +3325,14 @@ function ___syscall_getcwd(buf, size) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} fd
+ * @param {*} dirp
+ * @param {*} count
+ * @returns {number}
+ */
 function ___syscall_getdents64(fd, dirp, count) {
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -2821,6 +3390,14 @@ function ___syscall_getdents64(fd, dirp, count) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} fd
+ * @param {*} op
+ * @param {*} varargs
+ * @returns {*}
+ */
 function ___syscall_ioctl(fd, op, varargs) {
   SYSCALLS.varargs = varargs;
   try {
@@ -2918,6 +3495,14 @@ function ___syscall_ioctl(fd, op, varargs) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} dirfd
+ * @param {*} path
+ * @param {*} mode
+ * @returns {number}
+ */
 function ___syscall_mkdirat(dirfd, path, mode) {
   try {
     path = SYSCALLS.getStr(path);
@@ -2931,6 +3516,15 @@ function ___syscall_mkdirat(dirfd, path, mode) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} dirfd
+ * @param {*} path
+ * @param {*} flags
+ * @param {*} varargs
+ * @returns {*}
+ */
 function ___syscall_openat(dirfd, path, flags, varargs) {
   SYSCALLS.varargs = varargs;
   try {
@@ -2947,6 +3541,15 @@ function ___syscall_openat(dirfd, path, flags, varargs) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} olddirfd
+ * @param {*} oldpath
+ * @param {*} newdirfd
+ * @param {*} newpath
+ * @returns {number}
+ */
 function ___syscall_renameat(olddirfd, oldpath, newdirfd, newpath) {
   try {
     oldpath = SYSCALLS.getStr(oldpath);
@@ -2961,6 +3564,12 @@ function ___syscall_renameat(olddirfd, oldpath, newdirfd, newpath) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} path
+ * @returns {number}
+ */
 function ___syscall_rmdir(path) {
   try {
     path = SYSCALLS.getStr(path);
@@ -2972,6 +3581,14 @@ function ___syscall_rmdir(path) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} dirfd
+ * @param {*} path
+ * @param {*} flags
+ * @returns {number}
+ */
 function ___syscall_unlinkat(dirfd, path, flags) {
   try {
     path = SYSCALLS.getStr(path);
@@ -2989,23 +3606,57 @@ function ___syscall_unlinkat(dirfd, path, flags) {
     return -e.errno;
   }
 }
+/** Description placeholder */
 var __abort_js = () => abort("");
+/**
+ * Description placeholder
+ *
+ * @type {number}
+ */
 var runtimeKeepaliveCounter = 0;
+/** Description placeholder */
 var __emscripten_runtime_keepalive_clear = () => {
   noExitRuntime = false;
   runtimeKeepaliveCounter = 0;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {never}
+ */
 var __emscripten_throw_longjmp = () => {
   throw new EmscriptenSjLj();
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} year
+ * @returns {boolean}
+ */
 var isLeapYear = (year) =>
   year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var MONTH_DAYS_LEAP_CUMULATIVE = [
   0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335,
 ];
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var MONTH_DAYS_REGULAR_CUMULATIVE = [
   0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334,
 ];
+/**
+ * Description placeholder
+ *
+ * @param {*} date
+ * @returns {number}
+ */
 var ydayFromDate = (date) => {
   var leap = isLeapYear(date.getFullYear());
   var monthDaysCumulative = leap
@@ -3014,11 +3665,33 @@ var ydayFromDate = (date) => {
   var yday = monthDaysCumulative[date.getMonth()] + date.getDate() - 1;
   return yday;
 };
+/**
+ * Description placeholder
+ *
+ * @type {number}
+ */
 var INT53_MAX = 9007199254740992;
+/**
+ * Description placeholder
+ *
+ * @type {number}
+ */
 var INT53_MIN = -9007199254740992;
+/**
+ * Description placeholder
+ *
+ * @param {*} num
+ * @returns {*}
+ */
 var bigintToI53Checked = (num) =>
   num < INT53_MIN || num > INT53_MAX ? NaN : Number(num);
 
+/**
+ * Description placeholder
+ *
+ * @param {*} time
+ * @param {*} tmPtr
+ */
 function __localtime_js(time, tmPtr) {
   time = bigintToI53Checked(time);
   var date = new Date(time * 1e3);
@@ -3040,14 +3713,35 @@ function __localtime_js(time, tmPtr) {
       date.getTimezoneOffset() == Math.min(winterOffset, summerOffset)) | 0;
   HEAP32[(tmPtr + 32) >> 2] = dst;
 }
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var timers = {};
+/**
+ * Description placeholder
+ *
+ * @param {*} e
+ * @returns {*}
+ */
 var handleException = (e) => {
   if (e instanceof ExitStatus || e == "unwind") {
     return EXITSTATUS;
   }
   quit_(1, e);
 };
+/**
+ * Description placeholder
+ *
+ * @returns {boolean}
+ */
 var keepRuntimeAlive = () => noExitRuntime || runtimeKeepaliveCounter > 0;
+/**
+ * Description placeholder
+ *
+ * @param {*} code
+ */
 var _proc_exit = (code) => {
   EXITSTATUS = code;
   if (!keepRuntimeAlive()) {
@@ -3056,11 +3750,23 @@ var _proc_exit = (code) => {
   }
   quit_(code, new ExitStatus(code));
 };
-var exitJS = (status, implicit) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} status
+ * @param {*} _implicit
+ */
+var exitJS = (status, _implicit) => {
   EXITSTATUS = status;
   _proc_exit(status);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(status: any, _implicit: any) => void}
+ */
 var _exit = exitJS;
+/** Description placeholder */
 var maybeExit = () => {
   if (!keepRuntimeAlive()) {
     try {
@@ -3070,6 +3776,12 @@ var maybeExit = () => {
     }
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} func
+ * @returns {*}
+ */
 var callUserCallback = (func) => {
   if (ABORT) {
     return;
@@ -3082,7 +3794,19 @@ var callUserCallback = (func) => {
     maybeExit();
   }
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var _emscripten_get_now = () => performance.now();
+/**
+ * Description placeholder
+ *
+ * @param {*} which
+ * @param {*} timeout_ms
+ * @returns {number}
+ */
 var __setitimer_js = (which, timeout_ms) => {
   if (timers[which]) {
     clearTimeout(timers[which].id);
@@ -3096,6 +3820,14 @@ var __setitimer_js = (which, timeout_ms) => {
   timers[which] = { id, timeout_ms };
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} timezone
+ * @param {*} daylight
+ * @param {*} std_name
+ * @param {*} dst_name
+ */
 var __tzset_js = (timezone, daylight, std_name, dst_name) => {
   var currentYear = new Date().getFullYear();
   var winter = new Date(currentYear, 0, 1);
@@ -3122,10 +3854,34 @@ var __tzset_js = (timezone, daylight, std_name, dst_name) => {
     stringToUTF8(summerName, std_name, 17);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var _emscripten_date_now = () => Date.now();
+/**
+ * Description placeholder
+ *
+ * @type {number}
+ */
 var nowIsMonotonic = 1;
+/**
+ * Description placeholder
+ *
+ * @param {*} clock_id
+ * @returns {boolean}
+ */
 var checkWasiClock = (clock_id) => clock_id >= 0 && clock_id <= 3;
 
+/**
+ * Description placeholder
+ *
+ * @param {*} clk_id
+ * @param {*} ignored_precision
+ * @param {*} ptime
+ * @returns {(0 | 28 | 52)}
+ */
 function _clock_time_get(clk_id, ignored_precision, ptime) {
   ignored_precision = bigintToI53Checked(ignored_precision);
   if (!checkWasiClock(clk_id)) {
@@ -3144,6 +3900,11 @@ function _clock_time_get(clk_id, ignored_precision, ptime) {
   return 0;
 }
 
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 function getFullscreenElement() {
   return (
     document.fullscreenElement ||
@@ -3153,10 +3914,22 @@ function getFullscreenElement() {
     document.msFullscreenElement
   );
 }
+/**
+ * Description placeholder
+ *
+ * @param {*} func
+ * @param {*} timeout
+ * @returns {*}
+ */
 var safeSetTimeout = (func, timeout) =>
   setTimeout(() => {
     callUserCallback(func);
   }, timeout);
+/**
+ * Description placeholder
+ *
+ * @param {*} text
+ */
 var warnOnce = (text) => {
   warnOnce.shown ||= {};
   if (!warnOnce.shown[text]) {
@@ -3165,6 +3938,11 @@ var warnOnce = (text) => {
     err(text);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ useWebGL: boolean; isFullscreen: boolean; pointerLock: boolean; moduleContextCreatedCallbacks: {}; preloadedImages: {}; preloadedAudios: {}; getCanvas: () => any; init(): void; createContext(canvas: any, useWebGL: any, setInModule: any, webGLContextAttributes: any): any; ... 27 more ...; updateCanvasDimensions(can...}
+ */
 var Browser = {
   useWebGL: false,
   isFullscreen: false,
@@ -3199,7 +3977,7 @@ var Browser = {
           URL.revokeObjectURL(url);
           resolve(byteArray);
         };
-        img.onerror = (event) => {
+        img.onerror = (_event) => {
           err(`Image ${url} could not be decoded`);
           reject();
         };
@@ -3212,7 +3990,7 @@ var Browser = {
       !Module["noAudioDecoding"] &&
       name.slice(-4) in { ".ogg": 1, ".wav": 1, ".mp3": 1 };
     audioPlugin["handle"] = async (byteArray, name) =>
-      new Promise((resolve, reject) => {
+      new Promise((resolve, _reject) => {
         var done = false;
         function finish(audio) {
           if (done) return;
@@ -3224,7 +4002,7 @@ var Browser = {
         var url = URL.createObjectURL(b);
         var audio = new Audio();
         audio.addEventListener("canplaythrough", () => finish(audio), false);
-        audio.onerror = (event) => {
+        audio.onerror = (_event) => {
           if (done) return;
           err(
             `warning: browser could not fully decode audio ${name}, trying slower base64 approach`,
@@ -3604,6 +4382,11 @@ var Browser = {
     }
   },
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ errorCode: number; defaultDisplayInitialized: boolean; currentContext: number; currentReadSurface: number; currentDrawSurface: number; contextAttributes: { alpha: boolean; depth: boolean; stencil: boolean; antialias: boolean; }; stringCache: {}; setErrorCode(code: any): void; chooseConfig(display: any, attribList:...}
+ */
 var EGL = {
   errorCode: 12288,
   defaultDisplayInitialized: false,
@@ -3666,6 +4449,12 @@ var EGL = {
     return 1;
   },
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} api
+ * @returns {(1 | 0)}
+ */
 var _eglBindAPI = (api) => {
   if (api == 12448) {
     EGL.setErrorCode(12288);
@@ -3674,6 +4463,16 @@ var _eglBindAPI = (api) => {
   EGL.setErrorCode(12300);
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} attrib_list
+ * @param {*} configs
+ * @param {*} config_size
+ * @param {*} numConfigs
+ * @returns {(1 | 0)}
+ */
 var _eglChooseConfig = (
   display,
   attrib_list,
@@ -3681,7 +4480,18 @@ var _eglChooseConfig = (
   config_size,
   numConfigs,
 ) => EGL.chooseConfig(display, attrib_list, configs, config_size, numConfigs);
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var GLctx;
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {number}
+ */
 var webgl_enable_ANGLE_instanced_arrays = (ctx) => {
   var ext = ctx.getExtension("ANGLE_instanced_arrays");
   if (ext) {
@@ -3694,6 +4504,12 @@ var webgl_enable_ANGLE_instanced_arrays = (ctx) => {
     return 1;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {number}
+ */
 var webgl_enable_OES_vertex_array_object = (ctx) => {
   var ext = ctx.getExtension("OES_vertex_array_object");
   if (ext) {
@@ -3704,6 +4520,12 @@ var webgl_enable_OES_vertex_array_object = (ctx) => {
     return 1;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {number}
+ */
 var webgl_enable_WEBGL_draw_buffers = (ctx) => {
   var ext = ctx.getExtension("WEBGL_draw_buffers");
   if (ext) {
@@ -3711,14 +4533,44 @@ var webgl_enable_WEBGL_draw_buffers = (ctx) => {
     return 1;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {boolean}
+ */
 var webgl_enable_EXT_polygon_offset_clamp = (ctx) =>
   !!(ctx.extPolygonOffsetClamp = ctx.getExtension("EXT_polygon_offset_clamp"));
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {boolean}
+ */
 var webgl_enable_EXT_clip_control = (ctx) =>
   !!(ctx.extClipControl = ctx.getExtension("EXT_clip_control"));
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {boolean}
+ */
 var webgl_enable_WEBGL_polygon_mode = (ctx) =>
   !!(ctx.webglPolygonMode = ctx.getExtension("WEBGL_polygon_mode"));
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {boolean}
+ */
 var webgl_enable_WEBGL_multi_draw = (ctx) =>
   !!(ctx.multiDrawWebgl = ctx.getExtension("WEBGL_multi_draw"));
+/**
+ * Description placeholder
+ *
+ * @param {*} ctx
+ * @returns {*}
+ */
 var getEmscriptenSupportedExtensions = (ctx) => {
   var supportedExtensions = [
     "ANGLE_instanced_arrays",
@@ -3765,6 +4617,11 @@ var getEmscriptenSupportedExtensions = (ctx) => {
       ?.filter((ext) => supportedExtensions.includes(ext)) ?? []
   );
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ counter: number; buffers: {}; programs: {}; framebuffers: {}; renderbuffers: {}; textures: {}; shaders: {}; vaos: {}; contexts: {}; offscreenCanvases: {}; queries: {}; stringCache: {}; unpackAlignment: number; ... 10 more ...; initExtensions: (context: any) => void; }}
+ */
 var GL = {
   counter: 1,
   buffers: [],
@@ -3805,7 +4662,7 @@ var GL = {
       HEAP32[(buffers + i * 4) >> 2] = id;
     }
   },
-  getSource: (shader, count, string, length) => {
+  getSource: (_shader, count, string, length) => {
     var source = "";
     for (var i = 0; i < count; ++i) {
       var len = length ? HEAPU32[(length + i * 4) >> 2] : undefined;
@@ -3891,7 +4748,16 @@ var GL = {
     }
   },
 };
-var _eglCreateContext = (display, config, hmm, contextAttribs) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} _config
+ * @param {*} _hmm
+ * @param {*} contextAttribs
+ * @returns {(0 | 62004)}
+ */
+var _eglCreateContext = (display, _config, _hmm, contextAttribs) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -3928,7 +4794,16 @@ var _eglCreateContext = (display, config, hmm, contextAttribs) => {
     return 0;
   }
 };
-var _eglCreateWindowSurface = (display, config, win, attrib_list) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} config
+ * @param {*} _win
+ * @param {*} _attrib_list
+ * @returns {(0 | 62006)}
+ */
+var _eglCreateWindowSurface = (display, config, _win, _attrib_list) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
     return 0;
@@ -3940,6 +4815,13 @@ var _eglCreateWindowSurface = (display, config, win, attrib_list) => {
   EGL.setErrorCode(12288);
   return 62006;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} context
+ * @returns {(1 | 0)}
+ */
 var _eglDestroyContext = (display, context) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -3956,6 +4838,13 @@ var _eglDestroyContext = (display, context) => {
   }
   return 1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} surface
+ * @returns {(1 | 0)}
+ */
 var _eglDestroySurface = (display, surface) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -3974,6 +4863,15 @@ var _eglDestroySurface = (display, surface) => {
   EGL.setErrorCode(12288);
   return 1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} config
+ * @param {*} attribute
+ * @param {*} value
+ * @returns {(1 | 0)}
+ */
 var _eglGetConfigAttrib = (display, config, attribute, value) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -4082,6 +4980,12 @@ var _eglGetConfigAttrib = (display, config, attribute, value) => {
       return 0;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} nativeDisplayType
+ * @returns {(0 | 62000)}
+ */
 var _eglGetDisplay = (nativeDisplayType) => {
   EGL.setErrorCode(12288);
   if (nativeDisplayType != 0 && nativeDisplayType != 1) {
@@ -4089,7 +4993,20 @@ var _eglGetDisplay = (nativeDisplayType) => {
   }
   return 62e3;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {number}
+ */
 var _eglGetError = () => EGL.errorCode;
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} majorVersion
+ * @param {*} minorVersion
+ * @returns {(1 | 0)}
+ */
 var _eglInitialize = (display, majorVersion, minorVersion) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -4105,6 +5022,15 @@ var _eglInitialize = (display, majorVersion, minorVersion) => {
   EGL.setErrorCode(12288);
   return 1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} draw
+ * @param {*} read
+ * @param {*} context
+ * @returns {(1 | 0)}
+ */
 var _eglMakeCurrent = (display, draw, read, context) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -4125,12 +5051,25 @@ var _eglMakeCurrent = (display, draw, read, context) => {
   EGL.setErrorCode(12288);
   return 1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} str
+ * @returns {*}
+ */
 var stringToNewUTF8 = (str) => {
   var size = lengthBytesUTF8(str) + 1;
   var ret = _malloc(size);
   if (ret) stringToUTF8(str, ret, size);
   return ret;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} name
+ * @returns {*}
+ */
 var _eglQueryString = (display, name) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -4159,7 +5098,14 @@ var _eglQueryString = (display, name) => {
   EGL.stringCache[name] = ret;
   return ret;
 };
-var _eglSwapBuffers = (dpy, surface) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} _dpy
+ * @param {*} _surface
+ * @returns {(1 | 0)}
+ */
+var _eglSwapBuffers = (_dpy, _surface) => {
   if (!EGL.defaultDisplayInitialized) {
     EGL.setErrorCode(12289);
   } else if (!GLctx) {
@@ -4172,6 +5118,15 @@ var _eglSwapBuffers = (dpy, surface) => {
   }
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} iterFunc
+ * @param {*} fps
+ * @param {*} simulateInfiniteLoop
+ * @param {*} arg
+ * @param {*} noSetTiming
+ */
 var setMainLoop = (iterFunc, fps, simulateInfiniteLoop, arg, noSetTiming) => {
   MainLoop.func = iterFunc;
   MainLoop.arg = arg;
@@ -4233,6 +5188,11 @@ var setMainLoop = (iterFunc, fps, simulateInfiniteLoop, arg, noSetTiming) => {
     throw "unwind";
   }
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ running: boolean; scheduler: any; currentlyRunningMainloop: number; func: any; arg: number; timingMode: number; timingValue: number; currentFrameNumber: number; queue: {}; preMainLoop: {}; postMainLoop: {}; ... 7 more ...; requestAnimationFrame(func: any): void; }}
+ */
 var MainLoop = {
   running: false,
   scheduler: null,
@@ -4313,6 +5273,13 @@ var MainLoop = {
     }
   },
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} mode
+ * @param {*} value
+ * @returns {(1 | 0)}
+ */
 var _emscripten_set_main_loop_timing = (mode, value) => {
   MainLoop.timingMode = mode;
   MainLoop.timingValue = value;
@@ -4364,6 +5331,13 @@ var _emscripten_set_main_loop_timing = (mode, value) => {
   }
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @param {*} interval
+ * @returns {(1 | 0)}
+ */
 var _eglSwapInterval = (display, interval) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -4374,6 +5348,12 @@ var _eglSwapInterval = (display, interval) => {
   EGL.setErrorCode(12288);
   return 1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} display
+ * @returns {(1 | 0)}
+ */
 var _eglTerminate = (display) => {
   if (display != 62e3) {
     EGL.setErrorCode(12296);
@@ -4390,12 +5370,35 @@ var _eglWaitClient = () => {
   EGL.setErrorCode(12288);
   return 1;
 };
+/**
+ * Description placeholder
+ *
+ * @type {() => number}
+ */
 var _eglWaitGL = _eglWaitClient;
-var _eglWaitNative = (nativeEngineId) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} _nativeEngineId
+ * @returns {number}
+ */
+var _eglWaitNative = (_nativeEngineId) => {
   EGL.setErrorCode(12288);
   return 1;
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var readEmAsmArgsArray = [];
+/**
+ * Description placeholder
+ *
+ * @param {*} sigPtr
+ * @param {*} buf
+ * @returns {{}}
+ */
 var readEmAsmArgs = (sigPtr, buf) => {
   readEmAsmArgsArray.length = 0;
   var ch;
@@ -4416,21 +5419,59 @@ var readEmAsmArgs = (sigPtr, buf) => {
   }
   return readEmAsmArgsArray;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} code
+ * @param {*} sigPtr
+ * @param {*} argbuf
+ * @returns {*}
+ */
 var runEmAsmFunction = (code, sigPtr, argbuf) => {
   var args = readEmAsmArgs(sigPtr, argbuf);
   return ASM_CONSTS[code](...args);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} code
+ * @param {*} sigPtr
+ * @param {*} argbuf
+ * @returns {*}
+ */
 var _emscripten_asm_const_int = (code, sigPtr, argbuf) =>
   runEmAsmFunction(code, sigPtr, argbuf);
-var runMainThreadEmAsm = (emAsmAddr, sigPtr, argbuf, sync) => {
+/**
+ * Description placeholder
+ *
+ * @param {*} emAsmAddr
+ * @param {*} sigPtr
+ * @param {*} argbuf
+ * @param {*} _sync
+ * @returns {*}
+ */
+var runMainThreadEmAsm = (emAsmAddr, sigPtr, argbuf, _sync) => {
   var args = readEmAsmArgs(sigPtr, argbuf);
   return ASM_CONSTS[emAsmAddr](...args);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} emAsmAddr
+ * @param {*} sigPtr
+ * @param {*} argbuf
+ * @returns {*}
+ */
 var _emscripten_asm_const_int_sync_on_main_thread = (
   emAsmAddr,
   sigPtr,
   argbuf,
 ) => runMainThreadEmAsm(emAsmAddr, sigPtr, argbuf, 1);
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var _emscripten_clear_timeout = clearTimeout;
 var JSEvents = {
   removeAllEventListeners() {
@@ -4562,7 +5603,18 @@ var JSEvents = {
     return document.fullscreenEnabled || document.webkitFullscreenEnabled;
   },
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var specialHTMLTargets = [0, globalThis.document ?? 0, globalThis.window ?? 0];
+/**
+ * Description placeholder
+ *
+ * @param {*} cString
+ * @returns {*}
+ */
 var maybeCStringToJsString = (cString) =>
   cString > 2 ? UTF8ToString(cString) : cString;
 var findEventTarget = (target) => {
@@ -4571,20 +5623,51 @@ var findEventTarget = (target) => {
     specialHTMLTargets[target] || globalThis.document?.querySelector(target);
   return domElement;
 };
+/**
+ * Description placeholder
+ *
+ * @type {(target: any) => any}
+ */
 var findCanvasEventTarget = findEventTarget;
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} width
+ * @param {*} height
+ * @returns {number}
+ */
 var _emscripten_get_canvas_element_size = (target, width, height) => {
   var canvas = findCanvasEventTarget(target);
   if (!canvas) return -4;
   HEAP32[width >> 2] = canvas.width;
   HEAP32[height >> 2] = canvas.height;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} sz
+ * @returns {*}
+ */
 var stackAlloc = (sz) => __emscripten_stack_alloc(sz);
+/**
+ * Description placeholder
+ *
+ * @param {*} str
+ * @returns {*}
+ */
 var stringToUTF8OnStack = (str) => {
   var size = lengthBytesUTF8(str) + 1;
   var ret = stackAlloc(size);
   stringToUTF8(str, ret, size);
   return ret;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @returns {{}}
+ */
 var getCanvasElementSize = (target) => {
   var sp = stackSave();
   var w = stackAlloc(8);
@@ -4595,6 +5678,14 @@ var getCanvasElementSize = (target) => {
   stackRestore(sp);
   return size;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} width
+ * @param {*} height
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_canvas_element_size = (target, width, height) => {
   var canvas = findCanvasEventTarget(target);
   if (!canvas) return -4;
@@ -4602,6 +5693,13 @@ var _emscripten_set_canvas_element_size = (target, width, height) => {
   canvas.height = height;
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} width
+ * @param {*} height
+ */
 var setCanvasElementSize = (target, width, height) => {
   if (!target.controlTransferredOffscreen) {
     target.width = width;
@@ -4613,7 +5711,18 @@ var setCanvasElementSize = (target, width, height) => {
     stackRestore(sp);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var currentFullscreenStrategy = {};
+/**
+ * Description placeholder
+ *
+ * @param {*} canvas
+ * @returns {() => void}
+ */
 var registerRestoreOldStyle = (canvas) => {
   var canvasSize = getCanvasElementSize(canvas);
   var oldWidth = canvasSize[0];
@@ -4674,14 +5783,34 @@ var registerRestoreOldStyle = (canvas) => {
   document.addEventListener("webkitfullscreenchange", restoreOldStyle);
   return restoreOldStyle;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} element
+ * @param {*} topBottom
+ * @param {*} leftRight
+ */
 var setLetterbox = (element, topBottom, leftRight) => {
   element.style.paddingLeft = element.style.paddingRight = leftRight + "px";
   element.style.paddingTop = element.style.paddingBottom = topBottom + "px";
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} e
+ * @returns {*}
+ */
 var getBoundingClientRect = (e) =>
   specialHTMLTargets.indexOf(e) < 0
     ? e.getBoundingClientRect()
     : { left: 0, top: 0 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} strategy
+ * @returns {() => void}
+ */
 var JSEvents_resizeCanvasForFullscreen = (target, strategy) => {
   var restoreOldStyle = registerRestoreOldStyle(target);
   var cssWidth = strategy.softFullscreen ? innerWidth : screen.width;
@@ -4734,6 +5863,13 @@ var JSEvents_resizeCanvasForFullscreen = (target, strategy) => {
   }
   return restoreOldStyle;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} strategy
+ * @returns {(0 | -1 | -3)}
+ */
 var JSEvents_requestFullscreen = (target, strategy) => {
   if (strategy.scaleMode != 0 || strategy.canvasResolutionScaleMode != 0) {
     JSEvents_resizeCanvasForFullscreen(target, strategy);
@@ -4755,6 +5891,11 @@ var JSEvents_requestFullscreen = (target, strategy) => {
   }
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {(0 | -1)}
+ */
 var _emscripten_exit_fullscreen = () => {
   if (!JSEvents.fullscreenEnabled()) return -1;
   JSEvents.removeDeferredCalls(JSEvents_requestFullscreen);
@@ -4768,6 +5909,12 @@ var _emscripten_exit_fullscreen = () => {
   }
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @returns {(0 | -1 | -3)}
+ */
 var requestPointerLock = (target) => {
   if (target.requestPointerLock) {
     target.requestPointerLock();
@@ -4779,13 +5926,31 @@ var requestPointerLock = (target) => {
   }
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {(0 | -1)}
+ */
 var _emscripten_exit_pointerlock = () => {
   JSEvents.removeDeferredCalls(requestPointerLock);
   if (!document.exitPointerLock) return -1;
   document.exitPointerLock();
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var _emscripten_get_device_pixel_ratio = () => globalThis.devicePixelRatio ?? 1;
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} width
+ * @param {*} height
+ * @returns {(0 | -4)}
+ */
 var _emscripten_get_element_css_size = (target, width, height) => {
   target = findEventTarget(target);
   if (!target) return -4;
@@ -4794,6 +5959,12 @@ var _emscripten_get_element_css_size = (target, width, height) => {
   HEAPF64[height >> 3] = rect.height;
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} eventStruct
+ * @param {*} e
+ */
 var fillGamepadEventData = (eventStruct, e) => {
   HEAPF64[eventStruct >> 3] = e.timestamp;
   for (var i = 0; i < e.axes.length; ++i) {
@@ -4820,52 +5991,180 @@ var fillGamepadEventData = (eventStruct, e) => {
   stringToUTF8(e.id, eventStruct + 1112, 64);
   stringToUTF8(e.mapping, eventStruct + 1176, 64);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} gamepadState
+ * @returns {(0 | -5 | -7)}
+ */
 var _emscripten_get_gamepad_status = (index, gamepadState) => {
   if (index < 0 || index >= JSEvents.lastGamepadState.length) return -5;
   if (!JSEvents.lastGamepadState[index]) return -7;
   fillGamepadEventData(gamepadState, JSEvents.lastGamepadState[index]);
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var _emscripten_get_num_gamepads = () => JSEvents.lastGamepadState.length;
+/**
+ * Description placeholder
+ *
+ * @param {*} width
+ * @param {*} height
+ */
 var _emscripten_get_screen_size = (width, height) => {
   HEAP32[width >> 2] = screen.width;
   HEAP32[height >> 2] = screen.height;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glActiveTexture = (x0) => GLctx.activeTexture(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} shader
+ */
 var _emscripten_glAttachShader = (program, shader) => {
   GLctx.attachShader(GL.programs[program], GL.shaders[shader]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} id
+ */
 var _emscripten_glBeginQueryEXT = (target, id) => {
   GLctx.disjointTimerQueryExt["beginQueryEXT"](target, GL.queries[id]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} index
+ * @param {*} name
+ */
 var _emscripten_glBindAttribLocation = (program, index, name) => {
   GLctx.bindAttribLocation(GL.programs[program], index, UTF8ToString(name));
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} buffer
+ */
 var _emscripten_glBindBuffer = (target, buffer) => {
   GLctx.bindBuffer(target, GL.buffers[buffer]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} framebuffer
+ */
 var _emscripten_glBindFramebuffer = (target, framebuffer) => {
   GLctx.bindFramebuffer(target, GL.framebuffers[framebuffer]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} renderbuffer
+ */
 var _emscripten_glBindRenderbuffer = (target, renderbuffer) => {
   GLctx.bindRenderbuffer(target, GL.renderbuffers[renderbuffer]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} texture
+ */
 var _emscripten_glBindTexture = (target, texture) => {
   GLctx.bindTexture(target, GL.textures[texture]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} vao
+ */
 var _emscripten_glBindVertexArray = (vao) => {
   GLctx.bindVertexArray(GL.vaos[vao]);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(vao: any) => void}
+ */
 var _glBindVertexArray = _emscripten_glBindVertexArray;
+/**
+ * Description placeholder
+ *
+ * @type {(vao: any) => void}
+ */
 var _emscripten_glBindVertexArrayOES = _glBindVertexArray;
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glBlendColor = (x0, x1, x2, x3) =>
   GLctx.blendColor(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glBlendEquation = (x0) => GLctx.blendEquation(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @returns {*}
+ */
 var _emscripten_glBlendEquationSeparate = (x0, x1) =>
   GLctx.blendEquationSeparate(x0, x1);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @returns {*}
+ */
 var _emscripten_glBlendFunc = (x0, x1) => GLctx.blendFunc(x0, x1);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glBlendFuncSeparate = (x0, x1, x2, x3) =>
   GLctx.blendFuncSeparate(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} size
+ * @param {*} data
+ * @param {*} usage
+ */
 var _emscripten_glBufferData = (target, size, data, usage) => {
   GLctx.bufferData(
     target,
@@ -4873,27 +6172,108 @@ var _emscripten_glBufferData = (target, size, data, usage) => {
     usage,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} offset
+ * @param {*} size
+ * @param {*} data
+ * @param {*} [src=HEAPU8]
+ */
 var webglBufferSubData = (target, offset, size, data, src = HEAPU8) => {
   GLctx.bufferSubData(target, offset, src.subarray(data, data + size));
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} offset
+ * @param {*} size
+ * @param {*} data
+ */
 var _emscripten_glBufferSubData = (target, offset, size, data) =>
   webglBufferSubData(target, offset, size, data);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glCheckFramebufferStatus = (x0) =>
   GLctx.checkFramebufferStatus(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glClear = (x0) => GLctx.clear(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glClearColor = (x0, x1, x2, x3) =>
   GLctx.clearColor(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glClearDepthf = (x0) => GLctx.clearDepth(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glClearStencil = (x0) => GLctx.clearStencil(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} origin
+ * @param {*} depth
+ */
 var _emscripten_glClipControlEXT = (origin, depth) => {
   GLctx.extClipControl["clipControlEXT"](origin, depth);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} red
+ * @param {*} green
+ * @param {*} blue
+ * @param {*} alpha
+ */
 var _emscripten_glColorMask = (red, green, blue, alpha) => {
   GLctx.colorMask(!!red, !!green, !!blue, !!alpha);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shader
+ */
 var _emscripten_glCompileShader = (shader) => {
   GLctx.compileShader(GL.shaders[shader]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} level
+ * @param {*} internalFormat
+ * @param {*} width
+ * @param {*} height
+ * @param {*} border
+ * @param {*} imageSize
+ * @param {*} data
+ */
 var _emscripten_glCompressedTexImage2D = (
   target,
   level,
@@ -4914,6 +6294,19 @@ var _emscripten_glCompressedTexImage2D = (
     HEAPU8.subarray(data, data + imageSize),
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} level
+ * @param {*} xoffset
+ * @param {*} yoffset
+ * @param {*} width
+ * @param {*} height
+ * @param {*} format
+ * @param {*} imageSize
+ * @param {*} data
+ */
 var _emscripten_glCompressedTexSubImage2D = (
   target,
   level,
@@ -4936,10 +6329,41 @@ var _emscripten_glCompressedTexSubImage2D = (
     HEAPU8.subarray(data, data + imageSize),
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @param {*} x4
+ * @param {*} x5
+ * @param {*} x6
+ * @param {*} x7
+ * @returns {*}
+ */
 var _emscripten_glCopyTexImage2D = (x0, x1, x2, x3, x4, x5, x6, x7) =>
   GLctx.copyTexImage2D(x0, x1, x2, x3, x4, x5, x6, x7);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @param {*} x4
+ * @param {*} x5
+ * @param {*} x6
+ * @param {*} x7
+ * @returns {*}
+ */
 var _emscripten_glCopyTexSubImage2D = (x0, x1, x2, x3, x4, x5, x6, x7) =>
   GLctx.copyTexSubImage2D(x0, x1, x2, x3, x4, x5, x6, x7);
+/**
+ * Description placeholder
+ *
+ * @returns {number}
+ */
 var _emscripten_glCreateProgram = () => {
   var id = GL.getNewId(GL.programs);
   var program = GLctx.createProgram();
@@ -4952,12 +6376,30 @@ var _emscripten_glCreateProgram = () => {
   GL.programs[id] = program;
   return id;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shaderType
+ * @returns {number}
+ */
 var _emscripten_glCreateShader = (shaderType) => {
   var id = GL.getNewId(GL.shaders);
   GL.shaders[id] = GLctx.createShader(shaderType);
   return id;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glCullFace = (x0) => GLctx.cullFace(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} buffers
+ */
 var _emscripten_glDeleteBuffers = (n, buffers) => {
   for (var i = 0; i < n; i++) {
     var id = HEAP32[(buffers + i * 4) >> 2];
@@ -4968,6 +6410,12 @@ var _emscripten_glDeleteBuffers = (n, buffers) => {
     GL.buffers[id] = null;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} framebuffers
+ */
 var _emscripten_glDeleteFramebuffers = (n, framebuffers) => {
   for (var i = 0; i < n; ++i) {
     var id = HEAP32[(framebuffers + i * 4) >> 2];
@@ -4978,6 +6426,11 @@ var _emscripten_glDeleteFramebuffers = (n, framebuffers) => {
     GL.framebuffers[id] = null;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ */
 var _emscripten_glDeleteProgram = (id) => {
   if (!id) return;
   var program = GL.programs[id];
@@ -4989,6 +6442,12 @@ var _emscripten_glDeleteProgram = (id) => {
   program.name = 0;
   GL.programs[id] = null;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} ids
+ */
 var _emscripten_glDeleteQueriesEXT = (n, ids) => {
   for (var i = 0; i < n; i++) {
     var id = HEAP32[(ids + i * 4) >> 2];
@@ -4998,6 +6457,12 @@ var _emscripten_glDeleteQueriesEXT = (n, ids) => {
     GL.queries[id] = null;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} renderbuffers
+ */
 var _emscripten_glDeleteRenderbuffers = (n, renderbuffers) => {
   for (var i = 0; i < n; i++) {
     var id = HEAP32[(renderbuffers + i * 4) >> 2];
@@ -5008,6 +6473,11 @@ var _emscripten_glDeleteRenderbuffers = (n, renderbuffers) => {
     GL.renderbuffers[id] = null;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ */
 var _emscripten_glDeleteShader = (id) => {
   if (!id) return;
   var shader = GL.shaders[id];
@@ -5018,6 +6488,12 @@ var _emscripten_glDeleteShader = (id) => {
   GLctx.deleteShader(shader);
   GL.shaders[id] = null;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} textures
+ */
 var _emscripten_glDeleteTextures = (n, textures) => {
   for (var i = 0; i < n; i++) {
     var id = HEAP32[(textures + i * 4) >> 2];
@@ -5028,6 +6504,12 @@ var _emscripten_glDeleteTextures = (n, textures) => {
     GL.textures[id] = null;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} vaos
+ */
 var _emscripten_glDeleteVertexArrays = (n, vaos) => {
   for (var i = 0; i < n; i++) {
     var id = HEAP32[(vaos + i * 4) >> 2];
@@ -5035,29 +6517,110 @@ var _emscripten_glDeleteVertexArrays = (n, vaos) => {
     GL.vaos[id] = null;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @type {(n: any, vaos: any) => void}
+ */
 var _glDeleteVertexArrays = _emscripten_glDeleteVertexArrays;
+/**
+ * Description placeholder
+ *
+ * @type {(n: any, vaos: any) => void}
+ */
 var _emscripten_glDeleteVertexArraysOES = _glDeleteVertexArrays;
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glDepthFunc = (x0) => GLctx.depthFunc(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} flag
+ */
 var _emscripten_glDepthMask = (flag) => {
   GLctx.depthMask(!!flag);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @returns {*}
+ */
 var _emscripten_glDepthRangef = (x0, x1) => GLctx.depthRange(x0, x1);
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} shader
+ */
 var _emscripten_glDetachShader = (program, shader) => {
   GLctx.detachShader(GL.programs[program], GL.shaders[shader]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glDisable = (x0) => GLctx.disable(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ */
 var _emscripten_glDisableVertexAttribArray = (index) => {
   GLctx.disableVertexAttribArray(index);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} mode
+ * @param {*} first
+ * @param {*} count
+ */
 var _emscripten_glDrawArrays = (mode, first, count) => {
   GLctx.drawArrays(mode, first, count);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} mode
+ * @param {*} first
+ * @param {*} count
+ * @param {*} primcount
+ */
 var _emscripten_glDrawArraysInstanced = (mode, first, count, primcount) => {
   GLctx.drawArraysInstanced(mode, first, count, primcount);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(mode: any, first: any, count: any, primcount: any) => void}
+ */
 var _glDrawArraysInstanced = _emscripten_glDrawArraysInstanced;
+/**
+ * Description placeholder
+ *
+ * @type {(mode: any, first: any, count: any, primcount: any) => void}
+ */
 var _emscripten_glDrawArraysInstancedANGLE = _glDrawArraysInstanced;
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var tempFixedLengthArray = [];
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} bufs
+ */
 var _emscripten_glDrawBuffers = (n, bufs) => {
   var bufArray = tempFixedLengthArray[n];
   for (var i = 0; i < n; i++) {
@@ -5065,11 +6628,38 @@ var _emscripten_glDrawBuffers = (n, bufs) => {
   }
   GLctx.drawBuffers(bufArray);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(n: any, bufs: any) => void}
+ */
 var _glDrawBuffers = _emscripten_glDrawBuffers;
+/**
+ * Description placeholder
+ *
+ * @type {(n: any, bufs: any) => void}
+ */
 var _emscripten_glDrawBuffersWEBGL = _glDrawBuffers;
+/**
+ * Description placeholder
+ *
+ * @param {*} mode
+ * @param {*} count
+ * @param {*} type
+ * @param {*} indices
+ */
 var _emscripten_glDrawElements = (mode, count, type, indices) => {
   GLctx.drawElements(mode, count, type, indices);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} mode
+ * @param {*} count
+ * @param {*} type
+ * @param {*} indices
+ * @param {*} primcount
+ */
 var _emscripten_glDrawElementsInstanced = (
   mode,
   count,
@@ -5079,17 +6669,61 @@ var _emscripten_glDrawElementsInstanced = (
 ) => {
   GLctx.drawElementsInstanced(mode, count, type, indices, primcount);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(mode: any, count: any, type: any, indices: any, primcount: any) => void}
+ */
 var _glDrawElementsInstanced = _emscripten_glDrawElementsInstanced;
+/**
+ * Description placeholder
+ *
+ * @type {(mode: any, count: any, type: any, indices: any, primcount: any) => void}
+ */
 var _emscripten_glDrawElementsInstancedANGLE = _glDrawElementsInstanced;
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glEnable = (x0) => GLctx.enable(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ */
 var _emscripten_glEnableVertexAttribArray = (index) => {
   GLctx.enableVertexAttribArray(index);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ */
 var _emscripten_glEndQueryEXT = (target) => {
   GLctx.disjointTimerQueryExt["endQueryEXT"](target);
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var _emscripten_glFinish = () => GLctx.finish();
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var _emscripten_glFlush = () => GLctx.flush();
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} attachment
+ * @param {*} renderbuffertarget
+ * @param {*} renderbuffer
+ */
 var _emscripten_glFramebufferRenderbuffer = (
   target,
   attachment,
@@ -5103,6 +6737,15 @@ var _emscripten_glFramebufferRenderbuffer = (
     GL.renderbuffers[renderbuffer],
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} attachment
+ * @param {*} textarget
+ * @param {*} texture
+ * @param {*} level
+ */
 var _emscripten_glFramebufferTexture2D = (
   target,
   attachment,
@@ -5118,13 +6761,37 @@ var _emscripten_glFramebufferTexture2D = (
     level,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glFrontFace = (x0) => GLctx.frontFace(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} buffers
+ */
 var _emscripten_glGenBuffers = (n, buffers) => {
   GL.genObject(n, buffers, "createBuffer", GL.buffers);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} ids
+ */
 var _emscripten_glGenFramebuffers = (n, ids) => {
   GL.genObject(n, ids, "createFramebuffer", GL.framebuffers);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} ids
+ */
 var _emscripten_glGenQueriesEXT = (n, ids) => {
   for (var i = 0; i < n; i++) {
     var query = GLctx.disjointTimerQueryExt["createQueryEXT"]();
@@ -5139,18 +6806,64 @@ var _emscripten_glGenQueriesEXT = (n, ids) => {
     HEAP32[(ids + i * 4) >> 2] = id;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} renderbuffers
+ */
 var _emscripten_glGenRenderbuffers = (n, renderbuffers) => {
   GL.genObject(n, renderbuffers, "createRenderbuffer", GL.renderbuffers);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} textures
+ */
 var _emscripten_glGenTextures = (n, textures) => {
   GL.genObject(n, textures, "createTexture", GL.textures);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} n
+ * @param {*} arrays
+ */
 var _emscripten_glGenVertexArrays = (n, arrays) => {
   GL.genObject(n, arrays, "createVertexArray", GL.vaos);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(n: any, arrays: any) => void}
+ */
 var _glGenVertexArrays = _emscripten_glGenVertexArrays;
+/**
+ * Description placeholder
+ *
+ * @type {(n: any, arrays: any) => void}
+ */
 var _emscripten_glGenVertexArraysOES = _glGenVertexArrays;
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glGenerateMipmap = (x0) => GLctx.generateMipmap(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} funcName
+ * @param {*} program
+ * @param {*} index
+ * @param {*} bufSize
+ * @param {*} length
+ * @param {*} size
+ * @param {*} type
+ * @param {*} name
+ */
 var __glGetActiveAttribOrUniform = (
   funcName,
   program,
@@ -5171,6 +6884,17 @@ var __glGetActiveAttribOrUniform = (
     if (type) HEAP32[type >> 2] = info.type;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} index
+ * @param {*} bufSize
+ * @param {*} length
+ * @param {*} size
+ * @param {*} type
+ * @param {*} name
+ */
 var _emscripten_glGetActiveAttrib = (
   program,
   index,
@@ -5190,6 +6914,17 @@ var _emscripten_glGetActiveAttrib = (
     type,
     name,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} index
+ * @param {*} bufSize
+ * @param {*} length
+ * @param {*} size
+ * @param {*} type
+ * @param {*} name
+ */
 var _emscripten_glGetActiveUniform = (
   program,
   index,
@@ -5209,6 +6944,14 @@ var _emscripten_glGetActiveUniform = (
     type,
     name,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} maxCount
+ * @param {*} count
+ * @param {*} shaders
+ */
 var _emscripten_glGetAttachedShaders = (program, maxCount, count, shaders) => {
   var result = GLctx.getAttachedShaders(GL.programs[program]);
   var len = result.length;
@@ -5221,13 +6964,33 @@ var _emscripten_glGetAttachedShaders = (program, maxCount, count, shaders) => {
     HEAP32[(shaders + i * 4) >> 2] = id;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} name
+ * @returns {*}
+ */
 var _emscripten_glGetAttribLocation = (program, name) =>
   GLctx.getAttribLocation(GL.programs[program], UTF8ToString(name));
+/**
+ * Description placeholder
+ *
+ * @param {*} ptr
+ * @param {*} num
+ */
 var writeI53ToI64 = (ptr, num) => {
   HEAPU32[ptr >> 2] = num;
   var lower = HEAPU32[ptr >> 2];
   HEAPU32[(ptr + 4) >> 2] = (num - lower) / 4294967296;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} name_
+ * @param {*} p
+ * @param {*} type
+ */
 var emscriptenWebGLGet = (name_, p, type) => {
   if (!p) {
     GL.recordError(1281);
@@ -5337,7 +7100,20 @@ var emscriptenWebGLGet = (name_, p, type) => {
       break;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} name_
+ * @param {*} p
+ */
 var _emscripten_glGetBooleanv = (name_, p) => emscriptenWebGLGet(name_, p, 4);
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} value
+ * @param {*} data
+ */
 var _emscripten_glGetBufferParameteriv = (target, value, data) => {
   if (!data) {
     GL.recordError(1281);
@@ -5345,12 +7121,31 @@ var _emscripten_glGetBufferParameteriv = (target, value, data) => {
   }
   HEAP32[data >> 2] = GLctx.getBufferParameter(target, value);
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var _emscripten_glGetError = () => {
   var error = GLctx.getError() || GL.lastError;
   GL.lastError = 0;
   return error;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} name_
+ * @param {*} p
+ */
 var _emscripten_glGetFloatv = (name_, p) => emscriptenWebGLGet(name_, p, 2);
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} attachment
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetFramebufferAttachmentParameteriv = (
   target,
   attachment,
@@ -5367,7 +7162,21 @@ var _emscripten_glGetFramebufferAttachmentParameteriv = (
   }
   HEAP32[params >> 2] = result;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} name_
+ * @param {*} p
+ */
 var _emscripten_glGetIntegerv = (name_, p) => emscriptenWebGLGet(name_, p, 0);
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} maxLength
+ * @param {*} length
+ * @param {*} infoLog
+ */
 var _emscripten_glGetProgramInfoLog = (program, maxLength, length, infoLog) => {
   var log = GLctx.getProgramInfoLog(GL.programs[program]);
   if (log === null) log = "(unknown error)";
@@ -5375,6 +7184,13 @@ var _emscripten_glGetProgramInfoLog = (program, maxLength, length, infoLog) => {
     maxLength > 0 && infoLog ? stringToUTF8(log, infoLog, maxLength) : 0;
   if (length) HEAP32[length >> 2] = numBytesWrittenExclNull;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} pname
+ * @param {*} p
+ */
 var _emscripten_glGetProgramiv = (program, pname, p) => {
   if (!p) {
     GL.recordError(1281);
@@ -5426,6 +7242,13 @@ var _emscripten_glGetProgramiv = (program, pname, p) => {
     HEAP32[p >> 2] = GLctx.getProgramParameter(program, pname);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetQueryObjecti64vEXT = (id, pname, params) => {
   if (!params) {
     GL.recordError(1281);
@@ -5444,6 +7267,13 @@ var _emscripten_glGetQueryObjecti64vEXT = (id, pname, params) => {
   }
   writeI53ToI64(params, ret);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetQueryObjectivEXT = (id, pname, params) => {
   if (!params) {
     GL.recordError(1281);
@@ -5459,10 +7289,37 @@ var _emscripten_glGetQueryObjectivEXT = (id, pname, params) => {
   }
   HEAP32[params >> 2] = ret;
 };
+/**
+ * Description placeholder
+ *
+ * @type {(id: any, pname: any, params: any) => void}
+ */
 var _glGetQueryObjecti64vEXT = _emscripten_glGetQueryObjecti64vEXT;
+/**
+ * Description placeholder
+ *
+ * @type {(id: any, pname: any, params: any) => void}
+ */
 var _emscripten_glGetQueryObjectui64vEXT = _glGetQueryObjecti64vEXT;
+/**
+ * Description placeholder
+ *
+ * @type {(id: any, pname: any, params: any) => void}
+ */
 var _glGetQueryObjectivEXT = _emscripten_glGetQueryObjectivEXT;
+/**
+ * Description placeholder
+ *
+ * @type {(id: any, pname: any, params: any) => void}
+ */
 var _emscripten_glGetQueryObjectuivEXT = _glGetQueryObjectivEXT;
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetQueryivEXT = (target, pname, params) => {
   if (!params) {
     GL.recordError(1281);
@@ -5473,6 +7330,13 @@ var _emscripten_glGetQueryivEXT = (target, pname, params) => {
     pname,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetRenderbufferParameteriv = (target, pname, params) => {
   if (!params) {
     GL.recordError(1281);
@@ -5480,6 +7344,14 @@ var _emscripten_glGetRenderbufferParameteriv = (target, pname, params) => {
   }
   HEAP32[params >> 2] = GLctx.getRenderbufferParameter(target, pname);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shader
+ * @param {*} maxLength
+ * @param {*} length
+ * @param {*} infoLog
+ */
 var _emscripten_glGetShaderInfoLog = (shader, maxLength, length, infoLog) => {
   var log = GLctx.getShaderInfoLog(GL.shaders[shader]);
   if (log === null) log = "(unknown error)";
@@ -5487,6 +7359,14 @@ var _emscripten_glGetShaderInfoLog = (shader, maxLength, length, infoLog) => {
     maxLength > 0 && infoLog ? stringToUTF8(log, infoLog, maxLength) : 0;
   if (length) HEAP32[length >> 2] = numBytesWrittenExclNull;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shaderType
+ * @param {*} precisionType
+ * @param {*} range
+ * @param {*} precision
+ */
 var _emscripten_glGetShaderPrecisionFormat = (
   shaderType,
   precisionType,
@@ -5498,6 +7378,14 @@ var _emscripten_glGetShaderPrecisionFormat = (
   HEAP32[(range + 4) >> 2] = result.rangeMax;
   HEAP32[precision >> 2] = result.precision;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shader
+ * @param {*} bufSize
+ * @param {*} length
+ * @param {*} source
+ */
 var _emscripten_glGetShaderSource = (shader, bufSize, length, source) => {
   var result = GLctx.getShaderSource(GL.shaders[shader]);
   if (!result) return;
@@ -5505,6 +7393,13 @@ var _emscripten_glGetShaderSource = (shader, bufSize, length, source) => {
     bufSize > 0 && source ? stringToUTF8(result, source, bufSize) : 0;
   if (length) HEAP32[length >> 2] = numBytesWrittenExclNull;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shader
+ * @param {*} pname
+ * @param {*} p
+ */
 var _emscripten_glGetShaderiv = (shader, pname, p) => {
   if (!p) {
     GL.recordError(1281);
@@ -5523,11 +7418,22 @@ var _emscripten_glGetShaderiv = (shader, pname, p) => {
     HEAP32[p >> 2] = GLctx.getShaderParameter(GL.shaders[shader], pname);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var webglGetExtensions = () => {
   var exts = getEmscriptenSupportedExtensions(GLctx);
   exts = exts.concat(exts.map((e) => "GL_" + e));
   return exts;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} name_
+ * @returns {*}
+ */
 var _emscripten_glGetString = (name_) => {
   var ret = GL.stringCache[name_];
   if (!ret) {
@@ -5567,6 +7473,13 @@ var _emscripten_glGetString = (name_) => {
   }
   return ret;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetTexParameterfv = (target, pname, params) => {
   if (!params) {
     GL.recordError(1281);
@@ -5574,6 +7487,13 @@ var _emscripten_glGetTexParameterfv = (target, pname, params) => {
   }
   HEAPF32[params >> 2] = GLctx.getTexParameter(target, pname);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetTexParameteriv = (target, pname, params) => {
   if (!params) {
     GL.recordError(1281);
@@ -5581,9 +7501,26 @@ var _emscripten_glGetTexParameteriv = (target, pname, params) => {
   }
   HEAP32[params >> 2] = GLctx.getTexParameter(target, pname);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} str
+ * @returns {*}
+ */
 var jstoi_q = (str) => parseInt(str);
+/**
+ * Description placeholder
+ *
+ * @param {*} name
+ * @returns {*}
+ */
 var webglGetLeftBracePos = (name) =>
   name.slice(-1) == "]" && name.lastIndexOf("[");
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ */
 var webglPrepareUniformLocationsBeforeFirstUse = (program) => {
   var uniformLocsById = program.uniformLocsById,
     uniformSizeAndIdsByName = program.uniformSizeAndIdsByName,
@@ -5609,6 +7546,13 @@ var webglPrepareUniformLocationsBeforeFirstUse = (program) => {
     }
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} name
+ * @returns {number}
+ */
 var _emscripten_glGetUniformLocation = (program, name) => {
   name = UTF8ToString(name);
   if ((program = GL.programs[program])) {
@@ -5637,6 +7581,13 @@ var _emscripten_glGetUniformLocation = (program, name) => {
   }
   return -1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} location
+ * @returns {*}
+ */
 var webglGetProgramUniformLocation = (program, location) => {
   if (program) {
     var webglLoc = program.uniformLocsById[location];
@@ -5652,6 +7603,14 @@ var webglGetProgramUniformLocation = (program, location) => {
     GL.recordError(1282);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} location
+ * @param {*} params
+ * @param {*} type
+ */
 var emscriptenWebGLGetUniform = (program, location, params, type) => {
   if (!params) {
     GL.recordError(1281);
@@ -5685,12 +7644,33 @@ var emscriptenWebGLGetUniform = (program, location, params, type) => {
     }
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} location
+ * @param {*} params
+ */
 var _emscripten_glGetUniformfv = (program, location, params) => {
   emscriptenWebGLGetUniform(program, location, params, 2);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @param {*} location
+ * @param {*} params
+ */
 var _emscripten_glGetUniformiv = (program, location, params) => {
   emscriptenWebGLGetUniform(program, location, params, 0);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} pname
+ * @param {*} pointer
+ */
 var _emscripten_glGetVertexAttribPointerv = (index, pname, pointer) => {
   if (!pointer) {
     GL.recordError(1281);
@@ -5698,6 +7678,14 @@ var _emscripten_glGetVertexAttribPointerv = (index, pname, pointer) => {
   }
   HEAP32[pointer >> 2] = GLctx.getVertexAttribOffset(index, pname);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} pname
+ * @param {*} params
+ * @param {*} type
+ */
 var emscriptenWebGLGetVertexAttrib = (index, pname, params, type) => {
   if (!params) {
     GL.recordError(1281);
@@ -5734,63 +7722,165 @@ var emscriptenWebGLGetVertexAttrib = (index, pname, params, type) => {
     }
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetVertexAttribfv = (index, pname, params) => {
   emscriptenWebGLGetVertexAttrib(index, pname, params, 2);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glGetVertexAttribiv = (index, pname, params) => {
   emscriptenWebGLGetVertexAttrib(index, pname, params, 5);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @returns {*}
+ */
 var _emscripten_glHint = (x0, x1) => GLctx.hint(x0, x1);
+/**
+ * Description placeholder
+ *
+ * @param {*} buffer
+ * @returns {*}
+ */
 var _emscripten_glIsBuffer = (buffer) => {
   var b = GL.buffers[buffer];
   if (!b) return 0;
   return GLctx.isBuffer(b);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glIsEnabled = (x0) => GLctx.isEnabled(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} framebuffer
+ * @returns {*}
+ */
 var _emscripten_glIsFramebuffer = (framebuffer) => {
   var fb = GL.framebuffers[framebuffer];
   if (!fb) return 0;
   return GLctx.isFramebuffer(fb);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ * @returns {*}
+ */
 var _emscripten_glIsProgram = (program) => {
   program = GL.programs[program];
   if (!program) return 0;
   return GLctx.isProgram(program);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ * @returns {*}
+ */
 var _emscripten_glIsQueryEXT = (id) => {
   var query = GL.queries[id];
   if (!query) return 0;
   return GLctx.disjointTimerQueryExt["isQueryEXT"](query);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} renderbuffer
+ * @returns {*}
+ */
 var _emscripten_glIsRenderbuffer = (renderbuffer) => {
   var rb = GL.renderbuffers[renderbuffer];
   if (!rb) return 0;
   return GLctx.isRenderbuffer(rb);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shader
+ * @returns {*}
+ */
 var _emscripten_glIsShader = (shader) => {
   var s = GL.shaders[shader];
   if (!s) return 0;
   return GLctx.isShader(s);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ * @returns {*}
+ */
 var _emscripten_glIsTexture = (id) => {
   var texture = GL.textures[id];
   if (!texture) return 0;
   return GLctx.isTexture(texture);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} array
+ * @returns {*}
+ */
 var _emscripten_glIsVertexArray = (array) => {
   var vao = GL.vaos[array];
   if (!vao) return 0;
   return GLctx.isVertexArray(vao);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(array: any) => any}
+ */
 var _glIsVertexArray = _emscripten_glIsVertexArray;
+/**
+ * Description placeholder
+ *
+ * @type {(array: any) => any}
+ */
 var _emscripten_glIsVertexArrayOES = _glIsVertexArray;
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glLineWidth = (x0) => GLctx.lineWidth(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ */
 var _emscripten_glLinkProgram = (program) => {
   program = GL.programs[program];
   GLctx.linkProgram(program);
   program.uniformLocsById = 0;
   program.uniformSizeAndIdsByName = {};
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} pname
+ * @param {*} param
+ */
 var _emscripten_glPixelStorei = (pname, param) => {
   if (pname == 3317) {
     GL.unpackAlignment = param;
@@ -5799,16 +7889,50 @@ var _emscripten_glPixelStorei = (pname, param) => {
   }
   GLctx.pixelStorei(pname, param);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} face
+ * @param {*} mode
+ */
 var _emscripten_glPolygonModeWEBGL = (face, mode) => {
   GLctx.webglPolygonMode["polygonModeWEBGL"](face, mode);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @returns {*}
+ */
 var _emscripten_glPolygonOffset = (x0, x1) => GLctx.polygonOffset(x0, x1);
+/**
+ * Description placeholder
+ *
+ * @param {*} factor
+ * @param {*} units
+ * @param {*} clamp
+ */
 var _emscripten_glPolygonOffsetClampEXT = (factor, units, clamp) => {
   GLctx.extPolygonOffsetClamp["polygonOffsetClampEXT"](factor, units, clamp);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} id
+ * @param {*} target
+ */
 var _emscripten_glQueryCounterEXT = (id, target) => {
   GLctx.disjointTimerQueryExt["queryCounterEXT"](GL.queries[id], target);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} width
+ * @param {*} height
+ * @param {*} sizePerPixel
+ * @returns {number}
+ */
 var computeUnpackAlignedImageSize = (width, height, sizePerPixel) => {
   function roundedToNextMultipleOf(x, y) {
     return (x + y - 1) & -y;
@@ -5820,10 +7944,22 @@ var computeUnpackAlignedImageSize = (width, height, sizePerPixel) => {
   );
   return height * alignedRowSize;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} format
+ * @returns {*}
+ */
 var colorChannelsInGlTextureFormat = (format) => {
   var colorChannels = { 5: 3, 6: 4, 8: 2, 29502: 3, 29504: 4 };
   return colorChannels[format - 6402] || 1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} type
+ * @returns {*}
+ */
 var heapObjectForWebGLType = (type) => {
   type -= 5120;
   if (type == 1) return HEAPU8;
@@ -5832,8 +7968,25 @@ var heapObjectForWebGLType = (type) => {
   if (type == 5 || type == 28922) return HEAPU32;
   return HEAPU16;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} pointer
+ * @param {*} heap
+ * @returns {number}
+ */
 var toTypedArrayIndex = (pointer, heap) =>
   pointer >>> (31 - Math.clz32(heap.BYTES_PER_ELEMENT));
+/**
+ * Description placeholder
+ *
+ * @param {*} type
+ * @param {*} format
+ * @param {*} width
+ * @param {*} height
+ * @param {*} pixels
+ * @returns {*}
+ */
 var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels) => {
   var heap = heapObjectForWebGLType(type);
   var sizePerPixel =
@@ -5844,6 +7997,17 @@ var emscriptenWebGLGetTexPixelData = (type, format, width, height, pixels) => {
     toTypedArrayIndex(pixels + bytes, heap),
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x
+ * @param {*} y
+ * @param {*} width
+ * @param {*} height
+ * @param {*} format
+ * @param {*} type
+ * @param {*} pixels
+ */
 var _emscripten_glReadPixels = (x, y, width, height, format, type, pixels) => {
   var pixelData = emscriptenWebGLGetTexPixelData(
     type,
@@ -5858,35 +8022,137 @@ var _emscripten_glReadPixels = (x, y, width, height, format, type, pixels) => {
   }
   GLctx.readPixels(x, y, width, height, format, type, pixelData);
 };
+/** Description placeholder */
 var _emscripten_glReleaseShaderCompiler = () => {};
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glRenderbufferStorage = (x0, x1, x2, x3) =>
   GLctx.renderbufferStorage(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} value
+ * @param {*} invert
+ */
 var _emscripten_glSampleCoverage = (value, invert) => {
   GLctx.sampleCoverage(value, !!invert);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glScissor = (x0, x1, x2, x3) => GLctx.scissor(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} _count
+ * @param {*} _shaders
+ * @param {*} _binaryformat
+ * @param {*} _binary
+ * @param {*} _length
+ */
 var _emscripten_glShaderBinary = (
-  count,
-  shaders,
-  binaryformat,
-  binary,
-  length,
+  _count,
+  _shaders,
+  _binaryformat,
+  _binary,
+  _length,
 ) => {
   GL.recordError(1280);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} shader
+ * @param {*} count
+ * @param {*} string
+ * @param {*} length
+ */
 var _emscripten_glShaderSource = (shader, count, string, length) => {
   var source = GL.getSource(shader, count, string, length);
   GLctx.shaderSource(GL.shaders[shader], source);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @returns {*}
+ */
 var _emscripten_glStencilFunc = (x0, x1, x2) => GLctx.stencilFunc(x0, x1, x2);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glStencilFuncSeparate = (x0, x1, x2, x3) =>
   GLctx.stencilFuncSeparate(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @returns {*}
+ */
 var _emscripten_glStencilMask = (x0) => GLctx.stencilMask(x0);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @returns {*}
+ */
 var _emscripten_glStencilMaskSeparate = (x0, x1) =>
   GLctx.stencilMaskSeparate(x0, x1);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @returns {*}
+ */
 var _emscripten_glStencilOp = (x0, x1, x2) => GLctx.stencilOp(x0, x1, x2);
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glStencilOpSeparate = (x0, x1, x2, x3) =>
   GLctx.stencilOpSeparate(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} level
+ * @param {*} internalFormat
+ * @param {*} width
+ * @param {*} height
+ * @param {*} border
+ * @param {*} format
+ * @param {*} type
+ * @param {*} pixels
+ */
 var _emscripten_glTexImage2D = (
   target,
   level,
@@ -5913,18 +8179,61 @@ var _emscripten_glTexImage2D = (
     pixelData,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @returns {*}
+ */
 var _emscripten_glTexParameterf = (x0, x1, x2) =>
   GLctx.texParameterf(x0, x1, x2);
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glTexParameterfv = (target, pname, params) => {
   var param = HEAPF32[params >> 2];
   GLctx.texParameterf(target, pname, param);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @returns {*}
+ */
 var _emscripten_glTexParameteri = (x0, x1, x2) =>
   GLctx.texParameteri(x0, x1, x2);
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} pname
+ * @param {*} params
+ */
 var _emscripten_glTexParameteriv = (target, pname, params) => {
   var param = HEAP32[params >> 2];
   GLctx.texParameteri(target, pname, param);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} level
+ * @param {*} xoffset
+ * @param {*} yoffset
+ * @param {*} width
+ * @param {*} height
+ * @param {*} format
+ * @param {*} type
+ * @param {*} pixels
+ */
 var _emscripten_glTexSubImage2D = (
   target,
   level,
@@ -5951,12 +8260,36 @@ var _emscripten_glTexSubImage2D = (
     pixelData,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 var webglGetUniformLocation = (location) =>
   webglGetProgramUniformLocation(GLctx.currentProgram, location);
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ */
 var _emscripten_glUniform1f = (location, v0) => {
   GLctx.uniform1f(webglGetUniformLocation(location), v0);
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var miniTempWebGLFloatBuffers = [];
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform1fv = (location, count, value) => {
   if (count <= 288) {
     var view = miniTempWebGLFloatBuffers[count];
@@ -5968,10 +8301,28 @@ var _emscripten_glUniform1fv = (location, count, value) => {
   }
   GLctx.uniform1fv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ */
 var _emscripten_glUniform1i = (location, v0) => {
   GLctx.uniform1i(webglGetUniformLocation(location), v0);
 };
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var miniTempWebGLIntBuffers = [];
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform1iv = (location, count, value) => {
   if (count <= 288) {
     var view = miniTempWebGLIntBuffers[count];
@@ -5983,9 +8334,23 @@ var _emscripten_glUniform1iv = (location, count, value) => {
   }
   GLctx.uniform1iv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ * @param {*} v1
+ */
 var _emscripten_glUniform2f = (location, v0, v1) => {
   GLctx.uniform2f(webglGetUniformLocation(location), v0, v1);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform2fv = (location, count, value) => {
   if (count <= 144) {
     count *= 2;
@@ -5999,9 +8364,23 @@ var _emscripten_glUniform2fv = (location, count, value) => {
   }
   GLctx.uniform2fv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ * @param {*} v1
+ */
 var _emscripten_glUniform2i = (location, v0, v1) => {
   GLctx.uniform2i(webglGetUniformLocation(location), v0, v1);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform2iv = (location, count, value) => {
   if (count <= 144) {
     count *= 2;
@@ -6015,9 +8394,24 @@ var _emscripten_glUniform2iv = (location, count, value) => {
   }
   GLctx.uniform2iv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ * @param {*} v1
+ * @param {*} v2
+ */
 var _emscripten_glUniform3f = (location, v0, v1, v2) => {
   GLctx.uniform3f(webglGetUniformLocation(location), v0, v1, v2);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform3fv = (location, count, value) => {
   if (count <= 96) {
     count *= 3;
@@ -6032,9 +8426,24 @@ var _emscripten_glUniform3fv = (location, count, value) => {
   }
   GLctx.uniform3fv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ * @param {*} v1
+ * @param {*} v2
+ */
 var _emscripten_glUniform3i = (location, v0, v1, v2) => {
   GLctx.uniform3i(webglGetUniformLocation(location), v0, v1, v2);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform3iv = (location, count, value) => {
   if (count <= 96) {
     count *= 3;
@@ -6049,9 +8458,25 @@ var _emscripten_glUniform3iv = (location, count, value) => {
   }
   GLctx.uniform3iv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ * @param {*} v1
+ * @param {*} v2
+ * @param {*} v3
+ */
 var _emscripten_glUniform4f = (location, v0, v1, v2, v3) => {
   GLctx.uniform4f(webglGetUniformLocation(location), v0, v1, v2, v3);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform4fv = (location, count, value) => {
   if (count <= 72) {
     var view = miniTempWebGLFloatBuffers[4 * count];
@@ -6070,9 +8495,25 @@ var _emscripten_glUniform4fv = (location, count, value) => {
   }
   GLctx.uniform4fv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} v0
+ * @param {*} v1
+ * @param {*} v2
+ * @param {*} v3
+ */
 var _emscripten_glUniform4i = (location, v0, v1, v2, v3) => {
   GLctx.uniform4i(webglGetUniformLocation(location), v0, v1, v2, v3);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} value
+ */
 var _emscripten_glUniform4iv = (location, count, value) => {
   if (count <= 72) {
     count *= 4;
@@ -6088,6 +8529,14 @@ var _emscripten_glUniform4iv = (location, count, value) => {
   }
   GLctx.uniform4iv(webglGetUniformLocation(location), view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} transpose
+ * @param {*} value
+ */
 var _emscripten_glUniformMatrix2fv = (location, count, transpose, value) => {
   if (count <= 72) {
     count *= 4;
@@ -6103,6 +8552,14 @@ var _emscripten_glUniformMatrix2fv = (location, count, transpose, value) => {
   }
   GLctx.uniformMatrix2fv(webglGetUniformLocation(location), !!transpose, view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} transpose
+ * @param {*} value
+ */
 var _emscripten_glUniformMatrix3fv = (location, count, transpose, value) => {
   if (count <= 32) {
     count *= 9;
@@ -6123,6 +8580,14 @@ var _emscripten_glUniformMatrix3fv = (location, count, transpose, value) => {
   }
   GLctx.uniformMatrix3fv(webglGetUniformLocation(location), !!transpose, view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} location
+ * @param {*} count
+ * @param {*} transpose
+ * @param {*} value
+ */
 var _emscripten_glUniformMatrix4fv = (location, count, transpose, value) => {
   if (count <= 18) {
     var view = miniTempWebGLFloatBuffers[16 * count];
@@ -6153,25 +8618,77 @@ var _emscripten_glUniformMatrix4fv = (location, count, transpose, value) => {
   }
   GLctx.uniformMatrix4fv(webglGetUniformLocation(location), !!transpose, view);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ */
 var _emscripten_glUseProgram = (program) => {
   program = GL.programs[program];
   GLctx.useProgram(program);
   GLctx.currentProgram = program;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} program
+ */
 var _emscripten_glValidateProgram = (program) => {
   GLctx.validateProgram(GL.programs[program]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @returns {*}
+ */
 var _emscripten_glVertexAttrib1f = (x0, x1) => GLctx.vertexAttrib1f(x0, x1);
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} v
+ */
 var _emscripten_glVertexAttrib1fv = (index, v) => {
   GLctx.vertexAttrib1f(index, HEAPF32[v >> 2]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @returns {*}
+ */
 var _emscripten_glVertexAttrib2f = (x0, x1, x2) =>
   GLctx.vertexAttrib2f(x0, x1, x2);
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} v
+ */
 var _emscripten_glVertexAttrib2fv = (index, v) => {
   GLctx.vertexAttrib2f(index, HEAPF32[v >> 2], HEAPF32[(v + 4) >> 2]);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glVertexAttrib3f = (x0, x1, x2, x3) =>
   GLctx.vertexAttrib3f(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} v
+ */
 var _emscripten_glVertexAttrib3fv = (index, v) => {
   GLctx.vertexAttrib3f(
     index,
@@ -6180,8 +8697,24 @@ var _emscripten_glVertexAttrib3fv = (index, v) => {
     HEAPF32[(v + 8) >> 2],
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @param {*} x4
+ * @returns {*}
+ */
 var _emscripten_glVertexAttrib4f = (x0, x1, x2, x3, x4) =>
   GLctx.vertexAttrib4f(x0, x1, x2, x3, x4);
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} v
+ */
 var _emscripten_glVertexAttrib4fv = (index, v) => {
   GLctx.vertexAttrib4f(
     index,
@@ -6191,11 +8724,37 @@ var _emscripten_glVertexAttrib4fv = (index, v) => {
     HEAPF32[(v + 12) >> 2],
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} divisor
+ */
 var _emscripten_glVertexAttribDivisor = (index, divisor) => {
   GLctx.vertexAttribDivisor(index, divisor);
 };
+/**
+ * Description placeholder
+ *
+ * @type {(index: any, divisor: any) => void}
+ */
 var _glVertexAttribDivisor = _emscripten_glVertexAttribDivisor;
+/**
+ * Description placeholder
+ *
+ * @type {(index: any, divisor: any) => void}
+ */
 var _emscripten_glVertexAttribDivisorANGLE = _glVertexAttribDivisor;
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} size
+ * @param {*} type
+ * @param {*} normalized
+ * @param {*} stride
+ * @param {*} ptr
+ */
 var _emscripten_glVertexAttribPointer = (
   index,
   size,
@@ -6206,8 +8765,29 @@ var _emscripten_glVertexAttribPointer = (
 ) => {
   GLctx.vertexAttribPointer(index, size, type, !!normalized, stride, ptr);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} x0
+ * @param {*} x1
+ * @param {*} x2
+ * @param {*} x3
+ * @returns {*}
+ */
 var _emscripten_glViewport = (x0, x1, x2, x3) => GLctx.viewport(x0, x1, x2, x3);
+/**
+ * Description placeholder
+ *
+ * @returns {number}
+ */
 var _emscripten_has_asyncify = () => 1;
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} strategy
+ * @returns {(1 | 0 | -1 | -2 | -4 | -3)}
+ */
 var doRequestFullscreen = (target, strategy) => {
   if (!JSEvents.fullscreenEnabled()) return -1;
   target = findEventTarget(target);
@@ -6224,6 +8804,14 @@ var doRequestFullscreen = (target, strategy) => {
   }
   return JSEvents_requestFullscreen(target, strategy);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} deferUntilInEventHandler
+ * @param {*} fullscreenStrategy
+ * @returns {(1 | 0 | -1 | -2 | -4 | -3)}
+ */
 var _emscripten_request_fullscreen_strategy = (
   target,
   deferUntilInEventHandler,
@@ -6239,6 +8827,13 @@ var _emscripten_request_fullscreen_strategy = (
   };
   return doRequestFullscreen(target, strategy);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} deferUntilInEventHandler
+ * @returns {(1 | 0 | -1 | -2 | -4 | -3)}
+ */
 var _emscripten_request_pointerlock = (target, deferUntilInEventHandler) => {
   target = findEventTarget(target);
   if (!target) return -4;
@@ -6254,8 +8849,26 @@ var _emscripten_request_pointerlock = (target, deferUntilInEventHandler) => {
   }
   return requestPointerLock(target);
 };
+/**
+ * Description placeholder
+ *
+ * @returns {number}
+ */
 var getHeapMax = () => 2147483648;
+/**
+ * Description placeholder
+ *
+ * @param {*} size
+ * @param {*} alignment
+ * @returns {number}
+ */
 var alignMemory = (size, alignment) => Math.ceil(size / alignment) * alignment;
+/**
+ * Description placeholder
+ *
+ * @param {*} size
+ * @returns {number}
+ */
 var growMemory = (size) => {
   var oldHeapSize = wasmMemory.buffer.byteLength;
   var pages = ((size - oldHeapSize + 65535) / 65536) | 0;
@@ -6265,6 +8878,12 @@ var growMemory = (size) => {
     return 1;
   } catch (e) {}
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} requestedSize
+ * @returns {boolean}
+ */
 var _emscripten_resize_heap = (requestedSize) => {
   var oldSize = HEAPU8.length;
   requestedSize >>>= 0;
@@ -6286,6 +8905,11 @@ var _emscripten_resize_heap = (requestedSize) => {
   }
   return false;
 };
+/**
+ * Description placeholder
+ *
+ * @returns {(0 | -1)}
+ */
 var _emscripten_sample_gamepad_data = () => {
   try {
     if (navigator.getGamepads)
@@ -6295,6 +8919,17 @@ var _emscripten_sample_gamepad_data = () => {
   }
   return -1;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @returns {(0 | -4)}
+ */
 var registerBeforeUnloadEventCallback = (
   target,
   userData,
@@ -6326,6 +8961,14 @@ var registerBeforeUnloadEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} userData
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -1 | -4 | -5)}
+ */
 var _emscripten_set_beforeunload_callback_on_thread = (
   userData,
   callbackfunc,
@@ -6342,6 +8985,18 @@ var _emscripten_set_beforeunload_callback_on_thread = (
     "beforeunload",
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerFocusEventCallback = (
   target,
   userData,
@@ -6349,7 +9004,7 @@ var registerFocusEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 256;
   JSEvents.focusEvent ||= _malloc(eventSize);
@@ -6379,6 +9034,16 @@ var registerFocusEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_blur_callback_on_thread = (
   target,
   userData,
@@ -6395,6 +9060,14 @@ var _emscripten_set_blur_callback_on_thread = (
     "blur",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} width
+ * @param {*} height
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_element_css_size = (target, width, height) => {
   target = findEventTarget(target);
   if (!target) return -4;
@@ -6402,6 +9075,16 @@ var _emscripten_set_element_css_size = (target, width, height) => {
   target.style.height = height + "px";
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_focus_callback_on_thread = (
   target,
   userData,
@@ -6418,6 +9101,11 @@ var _emscripten_set_focus_callback_on_thread = (
     "focus",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} eventStruct
+ */
 var fillFullscreenChangeEventData = (eventStruct) => {
   var fullscreenElement = getFullscreenElement();
   var isFullscreen = !!fullscreenElement;
@@ -6438,6 +9126,18 @@ var fillFullscreenChangeEventData = (eventStruct) => {
     JSEvents.previousFullscreenElement = fullscreenElement;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerFullscreenChangeEventCallback = (
   target,
   userData,
@@ -6445,7 +9145,7 @@ var registerFullscreenChangeEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 276;
   JSEvents.fullscreenChangeEvent ||= _malloc(eventSize);
@@ -6472,6 +9172,16 @@ var registerFullscreenChangeEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -1 | -4)}
+ */
 var _emscripten_set_fullscreenchange_callback_on_thread = (
   target,
   userData,
@@ -6501,6 +9211,18 @@ var _emscripten_set_fullscreenchange_callback_on_thread = (
     targetThread,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerGamepadEventCallback = (
   target,
   userData,
@@ -6508,7 +9230,7 @@ var registerGamepadEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 1240;
   JSEvents.gamepadEvent ||= _malloc(eventSize);
@@ -6536,6 +9258,15 @@ var registerGamepadEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -1 | -4)}
+ */
 var _emscripten_set_gamepadconnected_callback_on_thread = (
   userData,
   useCapture,
@@ -6553,6 +9284,15 @@ var _emscripten_set_gamepadconnected_callback_on_thread = (
     targetThread,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -1 | -4)}
+ */
 var _emscripten_set_gamepaddisconnected_callback_on_thread = (
   userData,
   useCapture,
@@ -6570,6 +9310,18 @@ var _emscripten_set_gamepaddisconnected_callback_on_thread = (
     targetThread,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerKeyEventCallback = (
   target,
   userData,
@@ -6577,7 +9329,7 @@ var registerKeyEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 160;
   JSEvents.keyEvent ||= _malloc(eventSize);
@@ -6618,6 +9370,16 @@ var registerKeyEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_keydown_callback_on_thread = (
   target,
   userData,
@@ -6634,6 +9396,16 @@ var _emscripten_set_keydown_callback_on_thread = (
     "keydown",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_keypress_callback_on_thread = (
   target,
   userData,
@@ -6650,6 +9422,16 @@ var _emscripten_set_keypress_callback_on_thread = (
     "keypress",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_keyup_callback_on_thread = (
   target,
   userData,
@@ -6666,6 +9448,13 @@ var _emscripten_set_keyup_callback_on_thread = (
     "keyup",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} eventStruct
+ * @param {*} e
+ * @param {*} target
+ */
 var fillMouseEventData = (eventStruct, e, target) => {
   HEAPF64[eventStruct >> 3] = e.timeStamp;
   var idx = eventStruct >> 2;
@@ -6685,6 +9474,18 @@ var fillMouseEventData = (eventStruct, e, target) => {
   HEAP32[idx + 10] = e.clientX - (rect.left | 0);
   HEAP32[idx + 11] = e.clientY - (rect.top | 0);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerMouseEventCallback = (
   target,
   userData,
@@ -6692,7 +9493,7 @@ var registerMouseEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 64;
   JSEvents.mouseEvent ||= _malloc(eventSize);
@@ -6723,6 +9524,16 @@ var registerMouseEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_mousedown_callback_on_thread = (
   target,
   userData,
@@ -6739,6 +9550,16 @@ var _emscripten_set_mousedown_callback_on_thread = (
     "mousedown",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_mouseenter_callback_on_thread = (
   target,
   userData,
@@ -6755,6 +9576,16 @@ var _emscripten_set_mouseenter_callback_on_thread = (
     "mouseenter",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_mouseleave_callback_on_thread = (
   target,
   userData,
@@ -6771,6 +9602,16 @@ var _emscripten_set_mouseleave_callback_on_thread = (
     "mouseleave",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_mousemove_callback_on_thread = (
   target,
   userData,
@@ -6787,6 +9628,16 @@ var _emscripten_set_mousemove_callback_on_thread = (
     "mousemove",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_mouseup_callback_on_thread = (
   target,
   userData,
@@ -6803,6 +9654,11 @@ var _emscripten_set_mouseup_callback_on_thread = (
     "mouseup",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} eventStruct
+ */
 var fillPointerlockChangeEventData = (eventStruct) => {
   var pointerLockElement = document.pointerLockElement;
   var isPointerlocked = !!pointerLockElement;
@@ -6812,6 +9668,18 @@ var fillPointerlockChangeEventData = (eventStruct) => {
   stringToUTF8(nodeName, eventStruct + 1, 128);
   stringToUTF8(id, eventStruct + 129, 128);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerPointerlockChangeEventCallback = (
   target,
   userData,
@@ -6819,7 +9687,7 @@ var registerPointerlockChangeEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 257;
   JSEvents.pointerlockChangeEvent ||= _malloc(eventSize);
@@ -6846,6 +9714,16 @@ var registerPointerlockChangeEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -1 | -4)}
+ */
 var _emscripten_set_pointerlockchange_callback_on_thread = (
   target,
   userData,
@@ -6868,6 +9746,18 @@ var _emscripten_set_pointerlockchange_callback_on_thread = (
     targetThread,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerUiEventCallback = (
   target,
   userData,
@@ -6875,7 +9765,7 @@ var registerUiEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 36;
   JSEvents.uiEvent ||= _malloc(eventSize);
@@ -6918,6 +9808,16 @@ var registerUiEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_resize_callback_on_thread = (
   target,
   userData,
@@ -6934,6 +9834,18 @@ var _emscripten_set_resize_callback_on_thread = (
     "resize",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerTouchEventCallback = (
   target,
   userData,
@@ -6941,7 +9853,7 @@ var registerTouchEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 1552;
   JSEvents.touchEvent ||= _malloc(eventSize);
@@ -7011,6 +9923,16 @@ var registerTouchEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_touchcancel_callback_on_thread = (
   target,
   userData,
@@ -7027,6 +9949,16 @@ var _emscripten_set_touchcancel_callback_on_thread = (
     "touchcancel",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_touchend_callback_on_thread = (
   target,
   userData,
@@ -7043,6 +9975,16 @@ var _emscripten_set_touchend_callback_on_thread = (
     "touchend",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_touchmove_callback_on_thread = (
   target,
   userData,
@@ -7059,6 +10001,16 @@ var _emscripten_set_touchmove_callback_on_thread = (
     "touchmove",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_touchstart_callback_on_thread = (
   target,
   userData,
@@ -7075,12 +10027,29 @@ var _emscripten_set_touchstart_callback_on_thread = (
     "touchstart",
     targetThread,
   );
+/**
+ * Description placeholder
+ *
+ * @param {*} eventStruct
+ */
 var fillVisibilityChangeEventData = (eventStruct) => {
   var visibilityStates = ["hidden", "visible", "prerender", "unloaded"];
   var visibilityState = visibilityStates.indexOf(document.visibilityState);
   HEAP8[eventStruct] = document.hidden;
   HEAP32[(eventStruct + 4) >> 2] = visibilityState;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerVisibilityChangeEventCallback = (
   target,
   userData,
@@ -7088,7 +10057,7 @@ var registerVisibilityChangeEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 8;
   JSEvents.visibilityChangeEvent ||= _malloc(eventSize);
@@ -7115,6 +10084,15 @@ var registerVisibilityChangeEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -4)}
+ */
 var _emscripten_set_visibilitychange_callback_on_thread = (
   userData,
   useCapture,
@@ -7134,6 +10112,18 @@ var _emscripten_set_visibilitychange_callback_on_thread = (
     targetThread,
   );
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} eventTypeId
+ * @param {*} eventTypeString
+ * @param {*} _targetThread
+ * @returns {(0 | -4)}
+ */
 var registerWheelEventCallback = (
   target,
   userData,
@@ -7141,7 +10131,7 @@ var registerWheelEventCallback = (
   callbackfunc,
   eventTypeId,
   eventTypeString,
-  targetThread,
+  _targetThread,
 ) => {
   var eventSize = 96;
   JSEvents.wheelEvent ||= _malloc(eventSize);
@@ -7173,6 +10163,16 @@ var registerWheelEventCallback = (
   };
   return JSEvents.registerOrRemoveHandler(eventHandler);
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} target
+ * @param {*} userData
+ * @param {*} useCapture
+ * @param {*} callbackfunc
+ * @param {*} targetThread
+ * @returns {(0 | -1 | -4)}
+ */
 var _emscripten_set_wheel_callback_on_thread = (
   target,
   userData,
@@ -7196,15 +10196,42 @@ var _emscripten_set_wheel_callback_on_thread = (
     return -1;
   }
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} title
+ * @returns {*}
+ */
 var _emscripten_set_window_title = (title) =>
   (document.title = UTF8ToString(title));
+/**
+ * Description placeholder
+ *
+ * @param {*} ms
+ * @returns
+ */
 var _emscripten_sleep = function (ms) {
   let innerFunc = () => new Promise((resolve) => setTimeout(resolve, ms));
   return Asyncify.handleAsync(innerFunc);
 };
 _emscripten_sleep.isAsync = true;
+/**
+ * Description placeholder
+ *
+ * @type {{}}
+ */
 var ENV = {};
+/**
+ * Description placeholder
+ *
+ * @returns {string}
+ */
 var getExecutableName = () => thisProgram;
+/**
+ * Description placeholder
+ *
+ * @returns {*}
+ */
 var getEnvStrings = () => {
   if (!getEnvStrings.strings) {
     var lang =
@@ -7230,6 +10257,13 @@ var getEnvStrings = () => {
   }
   return getEnvStrings.strings;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} __environ
+ * @param {*} environ_buf
+ * @returns {number}
+ */
 var _environ_get = (__environ, environ_buf) => {
   var bufSize = 0;
   var envp = 0;
@@ -7241,6 +10275,13 @@ var _environ_get = (__environ, environ_buf) => {
   }
   return 0;
 };
+/**
+ * Description placeholder
+ *
+ * @param {*} penviron_count
+ * @param {*} penviron_buf_size
+ * @returns {number}
+ */
 var _environ_sizes_get = (penviron_count, penviron_buf_size) => {
   var strings = getEnvStrings();
   HEAPU32[penviron_count >> 2] = strings.length;
@@ -7252,6 +10293,12 @@ var _environ_sizes_get = (penviron_count, penviron_buf_size) => {
   return 0;
 };
 
+/**
+ * Description placeholder
+ *
+ * @param {*} fd
+ * @returns {*}
+ */
 function _fd_close(fd) {
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -7262,6 +10309,15 @@ function _fd_close(fd) {
     return e.errno;
   }
 }
+/**
+ * Description placeholder
+ *
+ * @param {*} stream
+ * @param {*} iov
+ * @param {*} iovcnt
+ * @param {*} offset
+ * @returns {number}
+ */
 var doReadv = (stream, iov, iovcnt, offset) => {
   var ret = 0;
   for (var i = 0; i < iovcnt; i++) {
@@ -7279,6 +10335,15 @@ var doReadv = (stream, iov, iovcnt, offset) => {
   return ret;
 };
 
+/**
+ * Description placeholder
+ *
+ * @param {*} fd
+ * @param {*} iov
+ * @param {*} iovcnt
+ * @param {*} pnum
+ * @returns {*}
+ */
 function _fd_read(fd, iov, iovcnt, pnum) {
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -7291,6 +10356,15 @@ function _fd_read(fd, iov, iovcnt, pnum) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} fd
+ * @param {*} offset
+ * @param {*} whence
+ * @param {*} newOffset
+ * @returns {*}
+ */
 function _fd_seek(fd, offset, whence, newOffset) {
   offset = bigintToI53Checked(offset);
   try {
@@ -7305,6 +10379,15 @@ function _fd_seek(fd, offset, whence, newOffset) {
     return e.errno;
   }
 }
+/**
+ * Description placeholder
+ *
+ * @param {*} stream
+ * @param {*} iov
+ * @param {*} iovcnt
+ * @param {*} offset
+ * @returns {number}
+ */
 var doWritev = (stream, iov, iovcnt, offset) => {
   var ret = 0;
   for (var i = 0; i < iovcnt; i++) {
@@ -7324,6 +10407,15 @@ var doWritev = (stream, iov, iovcnt, offset) => {
   return ret;
 };
 
+/**
+ * Description placeholder
+ *
+ * @param {*} fd
+ * @param {*} iov
+ * @param {*} iovcnt
+ * @param {*} pnum
+ * @returns {*}
+ */
 function _fd_write(fd, iov, iovcnt, pnum) {
   try {
     var stream = SYSCALLS.getStreamFromFD(fd);
@@ -7337,6 +10429,12 @@ function _fd_write(fd, iov, iovcnt, pnum) {
 }
 var _random_get = (buffer, size) =>
   randomFill(HEAPU8.subarray(buffer, buffer + size));
+/**
+ * Description placeholder
+ *
+ * @param {*} func
+ * @returns {*}
+ */
 var runAndAbortIfError = (func) => {
   try {
     return func();
@@ -7344,6 +10442,11 @@ var runAndAbortIfError = (func) => {
     abort(e);
   }
 };
+/**
+ * Description placeholder
+ *
+ * @type {{ instrumentWasmImports(imports: any): void; instrumentFunction(original: any): (...args: {}) => any; instrumentWasmExports(exports: any): {}; State: { Normal: number; Unwinding: number; Rewinding: number; Disabled: number; }; ... 20 more ...; handleAsync: (startAsync: any) => number; }}
+ */
 var Asyncify = {
   instrumentWasmImports(imports) {
     var importPattern = /^(invoke_.*|__asyncjs__.*)$/;
@@ -7508,9 +10611,32 @@ var Asyncify = {
       wakeUp(await startAsync());
     }),
 };
+/**
+ * Description placeholder
+ *
+ * @param {...{}} args
+ * @returns {string}
+ */
 var FS_createPath = (...args) => FS.createPath(...args);
+/**
+ * Description placeholder
+ *
+ * @param {...{}} args
+ */
 var FS_unlink = (...args) => FS.unlink(...args);
+/**
+ * Description placeholder
+ *
+ * @param {...{}} args
+ * @returns {*}
+ */
 var FS_createLazyFile = (...args) => FS.createLazyFile(...args);
+/**
+ * Description placeholder
+ *
+ * @param {...{}} args
+ * @returns {*}
+ */
 var FS_createDevice = (...args) => FS.createDevice(...args);
 FS.createPreloadedFile = FS_createPreloadedFile;
 FS.preloadFile = FS_preloadFile;
@@ -7520,6 +10646,11 @@ Module["pauseMainLoop"] = MainLoop.pause;
 Module["resumeMainLoop"] = MainLoop.resume;
 MainLoop.init();
 for (let i = 0; i < 32; ++i) tempFixedLengthArray.push(new Array(i));
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var miniTempWebGLFloatBuffersStorage = new Float32Array(288);
 for (var i = 0; i <= 288; ++i) {
   miniTempWebGLFloatBuffers[i] = miniTempWebGLFloatBuffersStorage.subarray(
@@ -7527,6 +10658,11 @@ for (var i = 0; i <= 288; ++i) {
     i,
   );
 }
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var miniTempWebGLIntBuffersStorage = new Int32Array(288);
 for (var i = 0; i <= 288; ++i) {
   miniTempWebGLIntBuffers[i] = miniTempWebGLIntBuffersStorage.subarray(0, i);
@@ -7555,6 +10691,11 @@ Module["FS_createPath"] = FS_createPath;
 Module["FS_createDevice"] = FS_createDevice;
 Module["FS_createDataFile"] = FS_createDataFile;
 Module["FS_createLazyFile"] = FS_createLazyFile;
+/**
+ * Description placeholder
+ *
+ * @type {({ 251880: () => any; 251963: () => any; 252046: () => any; 252103: () => any; 252160: ($0: any) => any; 252385: ($0: any, $1: any) => void; 252442: () => boolean; 252589: () => boolean; 252823: ($0: any) => 0 | -1; ... 11 more ...; 260343: () => any; })}
+ */
 var ASM_CONSTS = {
   251880: () => {
     var s = Module.mouseState;
@@ -7654,7 +10795,7 @@ var ASM_CONSTS = {
       SDL2.capture.scriptProcessorNode.connect(SDL2.audioContext.destination);
       SDL2.capture.stream = stream;
     };
-    var no_microphone = function (error) {};
+    var no_microphone = function (_error) {};
     SDL2.capture.silenceBuffer = SDL2.audioContext.createBuffer(
       $0,
       $1,
@@ -7760,7 +10901,7 @@ var ASM_CONSTS = {
       }
       if (SDL2.capture.scriptProcessorNode !== undefined) {
         SDL2.capture.scriptProcessorNode.onaudioprocess = function (
-          audioProcessingEvent,
+          _audioProcessingEvent,
         ) {};
         SDL2.capture.scriptProcessorNode.disconnect();
         SDL2.capture.scriptProcessorNode = undefined;
@@ -7919,6 +11060,11 @@ var ASM_CONSTS = {
   260313: () => window.innerWidth,
   260343: () => window.innerHeight,
 };
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var _free,
   _malloc,
   _main,
@@ -7977,6 +11123,11 @@ var _free,
   wasmMemory,
   wasmTable;
 
+/**
+ * Description placeholder
+ *
+ * @param {*} wasmExports
+ */
 function assignWasmExports(wasmExports) {
   _free = wasmExports["Ud"];
   _malloc = wasmExports["Vd"];
@@ -8034,6 +11185,11 @@ function assignWasmExports(wasmExports) {
   memory = wasmMemory = wasmExports["Rd"];
   __indirect_function_table = wasmTable = wasmExports["Td"];
 }
+/**
+ * Description placeholder
+ *
+ * @type {{ _a: (fp: any, sig: any) => any; n: (ptr: any, type: any, destructor: any) => void; nb: (path: any) => number; pb: (dirfd: any, path: any, amode: any, _flags: any) => number; N: (fd: any, cmd: any, varargs: any) => any; ... 253 more ...; Ta: (buffer: any, size: any) => number; }}
+ */
 var wasmImports = {
   _a: ___call_sighandler,
   n: ___cxa_throw,
@@ -8296,6 +11452,12 @@ var wasmImports = {
   Ta: _random_get,
 };
 
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @returns {*}
+ */
 function invoke_i(index) {
   var sp = stackSave();
   try {
@@ -8307,6 +11469,13 @@ function invoke_i(index) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} a1
+ * @returns {*}
+ */
 function invoke_ii(index, a1) {
   var sp = stackSave();
   try {
@@ -8318,6 +11487,16 @@ function invoke_ii(index, a1) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} a1
+ * @param {*} a2
+ * @param {*} a3
+ * @param {*} a4
+ * @returns {*}
+ */
 function invoke_iiiii(index, a1, a2, a3, a4) {
   var sp = stackSave();
   try {
@@ -8329,6 +11508,13 @@ function invoke_iiiii(index, a1, a2, a3, a4) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} a1
+ * @param {*} a2
+ */
 function invoke_vii(index, a1, a2) {
   var sp = stackSave();
   try {
@@ -8340,6 +11526,12 @@ function invoke_vii(index, a1, a2) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} a1
+ */
 function invoke_vi(index, a1) {
   var sp = stackSave();
   try {
@@ -8351,6 +11543,14 @@ function invoke_vi(index, a1) {
   }
 }
 
+/**
+ * Description placeholder
+ *
+ * @param {*} index
+ * @param {*} a1
+ * @param {*} a2
+ * @returns {*}
+ */
 function invoke_iii(index, a1, a2) {
   var sp = stackSave();
   try {
@@ -8381,6 +11581,13 @@ function callMain(args = []) {
     return handleException(e);
   }
 }
+/**
+ * Description placeholder
+ *
+ * @async
+ * @param {{}} [args=programArgs]
+ * @returns {*}
+ */
 async function run(args = programArgs) {
   preRun();
   if (runDependencies > 0) {
@@ -8400,5 +11607,10 @@ async function run(args = programArgs) {
   if (!noInitialRun) callMain(args);
   postRun();
 }
+/**
+ * Description placeholder
+ *
+ * @type {*}
+ */
 var wasmExports;
 createWasm().then(() => run());
